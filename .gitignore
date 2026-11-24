@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+data/chroma/
+*.sqlite
+*.sqlite3
+.env
