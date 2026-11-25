@@ -5,3 +5,12 @@ data/chroma/
 *.sqlite
 *.sqlite3
 .env
+data/update.log
+data/memory.sqlite*
+
+# design-check leftovers (browser profile, screenshots) and runtime files
+web/static/.taste-skill/
+web/static/shots/
+data/app.log
+data/memory/
+.pytest_cache/

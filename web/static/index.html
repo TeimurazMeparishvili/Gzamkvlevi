@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ka" data-type="software" data-radius="soft" data-ground="sky" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>გზამკვლევი: AI-გზამკვლევი საქართველოს კანონებსა და სახელმწიფო სერვისებში</title>
+<meta name="description" content="ჰკითხეთ ბინადრობაზე, ბიზნესის რეგისტრაციაზე, გრანტებზე ან ბინის ქირაზე და მიიღეთ მოკლე პასუხი ზუსტი მუხლით matsne.gov.ge-დან.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="გზამკვლევი: AI-გზამკვლევი საქართველოს კანონებში">
+<meta property="og:description" content="მოკლე პასუხები ქართულ კანონებსა და სერვისებზე, ზუსტი მუხლით.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f9f8">
+<!-- <link rel="canonical" href="https://[domain still to come]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<!-- the theme (light, dark or the system's) and the language, before the first paint -->
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){d.dataset.theme=t;}}catch(e){}try{if(localStorage.getItem('lang')==='en'){d.lang='en';}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=Noto+Sans+Georgian:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f9f8; --p-surface: #ebf0ee; --p-ink: #06525c; --p-muted: #2f737d;
+  --p-accent: #06525c; --p-accent-ink: #f7f9f8; --p-action: #06525c; --p-action-ink: #f7f9f8;
+  --p-inv-bg: #06525c; --p-inv-surface: #205d66; --p-inv-ink: #f7f9f8; --p-inv-muted: #c1d0d2;
+  --p-inv-accent: #f7f9f8; --p-inv-accent-ink: #06525c; --p-inv-action: #f7f9f8; --p-inv-action-ink: #06525c;
+  --font-display: "Onest", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<!-- the page's colour layer: a mint surface band, four topic colours, the answer's three states and the app's own window,
+     each redefined for the dark theme (the system's preference, or the visitor's choice in localStorage). Never violet. -->
+<style>
+:root {
+  --p-surface: #dcefe9;
+  --topic-res: #1d5fa8; --topic-biz: #a84d06; --topic-grant: #2b7a33; --topic-rent: #b2224f;
+  --ok: #1d7a4c; --part: #9a5f08; --bad: #b3261e;
+  --ui-bg: #ffffff; --ui-ink: #16323a; --ui-muted: #4f6b72; --ui-soft: #f1f6f5; --ui-line: rgb(6 82 92 / .12);
+  --ui-me: #06525c; --ui-me-ink: #f7f9f8; --ui-ask: #fbf1df; --ui-ask-ink: #4a3410; --ui-ask-line: #edd6ab;
+  --ui-shadow: 0 0 0 1px rgb(6 82 92 / .1), 0 24px 60px -28px rgb(6 40 48 / .45);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --p-bg: #0b1a1d; --p-surface: #123035; --p-ink: #e4f1f0; --p-muted: #a3c6c9;
+    --p-accent: #6fd6cd; --p-accent-ink: #062a2e; --p-action: #6fd6cd; --p-action-ink: #062a2e;
+    --p-inv-bg: #0a3b42; --p-inv-surface: #12474f; --p-inv-ink: #f0f8f7; --p-inv-muted: #c4dcde;
+    --p-inv-accent: #f0f8f7; --p-inv-accent-ink: #0a3b42; --p-inv-action: #f0f8f7; --p-inv-action-ink: #0a3b42;
+    --topic-res: #86b9f2; --topic-biz: #f2a865; --topic-grant: #86d090; --topic-rent: #f293b0;
+    --ok: #63d39b; --part: #eab454; --bad: #f2918a;
+    --ui-bg: #10272b; --ui-ink: #e3efee; --ui-muted: #a3c2c5; --ui-soft: #173539; --ui-line: rgb(228 241 240 / .12);
+    --ui-me: #6fd6cd; --ui-me-ink: #062a2e; --ui-ask: #3a2c12; --ui-ask-ink: #f6e3bf; --ui-ask-line: #6b5426;
+    --ui-shadow: 0 0 0 1px rgb(228 241 240 / .1), 0 24px 60px -28px rgb(0 0 0 / .7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --p-bg: #0b1a1d; --p-surface: #123035; --p-ink: #e4f1f0; --p-muted: #a3c6c9;
+  --p-accent: #6fd6cd; --p-accent-ink: #062a2e; --p-action: #6fd6cd; --p-action-ink: #062a2e;
+  --p-inv-bg: #0a3b42; --p-inv-surface: #12474f; --p-inv-ink: #f0f8f7; --p-inv-muted: #c4dcde;
+  --p-inv-accent: #f0f8f7; --p-inv-accent-ink: #0a3b42; --p-inv-action: #f0f8f7; --p-inv-action-ink: #0a3b42;
+  --topic-res: #86b9f2; --topic-biz: #f2a865; --topic-grant: #86d090; --topic-rent: #f293b0;
+  --ok: #63d39b; --part: #eab454; --bad: #f2918a;
+  --ui-bg: #10272b; --ui-ink: #e3efee; --ui-muted: #a3c2c5; --ui-soft: #173539; --ui-line: rgb(228 241 240 / .12);
+  --ui-me: #6fd6cd; --ui-me-ink: #062a2e; --ui-ask: #3a2c12; --ui-ask-ink: #f6e3bf; --ui-ask-line: #6b5426;
+  --ui-shadow: 0 0 0 1px rgb(228 241 240 / .1), 0 24px 60px -28px rgb(0 0 0 / .7);
+  color-scheme: dark;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<!-- page CSS: Georgian glyphs (Onest has none), the header's language and theme switches, the product's own UI drawn as
+     live HTML inside its visuals, the topic colours, one --p-h per card group -->
+<style>
+  :lang(ka) { font-family: "Onest", "Noto Sans Georgian", sans-serif; }
+  .close__word:lang(ka) { line-height: 1.22; }
+  /* Georgian letters run wider than Latin ones: the hero headline steps down so 48 characters stay on 3 lines */
+  h2:lang(ka) { font-size: calc(var(--t-h2) * .78); }
+  .hero--collage h1:lang(ka) { font-size: calc(var(--ly-h1-col) * .84); }
+
+  /* the header's switches: the language (two 44px buttons, the current one marked) and the theme */
+  .nav__prefs { display: flex; align-items: center; gap: var(--s-2); flex: none; }
+  @media (max-width: 1023px) { .nav:not(.is-open) .nav__actions > .nav__prefs { display: flex; } }
+  .langs { display: flex; border: 1px solid var(--line-strong); border-radius: var(--r-sm); overflow: hidden; }
+  .langs button { min-width: 44px; height: 42px; padding: 0 var(--s-2); border: 0; background: none; color: var(--ink); font: 500 14px/1 var(--font-text); cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--action); color: var(--action-ink); }
+  .theme-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: none; color: var(--ink); cursor: pointer; }
+  .theme-btn svg { width: 18px; height: 18px; }
+  .theme-btn .i-sun { display: none; }
+  :root[data-theme="dark"] .theme-btn .i-sun { display: block; } :root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn .i-sun { display: block; } :root:not([data-theme="light"]) .theme-btn .i-moon { display: none; } }
+  @media (max-width: 639px) {
+    .nav:not(.is-open) .nav__actions > .btn { display: none; }
+    .langs { border: 0; } .langs button { height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+    .langs button[aria-pressed="true"] { display: none; }
+  }
+  @media (max-width: 359px) { .nav .nav__logo { font-size: 15px; } .nav .nav__logo .mark { display: none; } }
+
+  /* Gzamkvlevi's own window (the app at /app), drawn at true size, in the theme's colours */
+  .gz-win { background: var(--ui-bg); color: var(--ui-ink); border-radius: 12px; overflow: hidden; font: 400 13px/1.5 var(--font-text); text-align: left; box-shadow: var(--ui-shadow); }
+  .gz-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--ui-line); color: var(--ui-muted); }
+  .gz-win__bar b { font-weight: 500; color: var(--ui-ink); }
+  .gz-dots { display: flex; gap: 6px; } .gz-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--ui-line); }
+  .gz-win__body { display: grid; grid-template-columns: 170px minmax(0, 1fr); min-height: 460px; }
+  .gz-side { padding: 14px 10px; border-right: 1px solid var(--ui-line); display: grid; align-content: start; gap: 2px; color: var(--ui-muted); }
+  .gz-side > span { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 4px 8px; border-radius: 7px; }
+  .gz-side > span.is-on { background: var(--ui-soft); color: var(--ui-ink); font-weight: 500; }
+  .gz-side > span i { width: 10px; height: 10px; border-radius: 3px; background: var(--tc, currentColor); flex: none; }
+  .gz-main { padding: 18px 20px; padding-right: var(--ly-cut-room, 20px); display: grid; align-content: start; gap: 12px; min-width: 0; }
+  .gz-msg { max-width: 92%; padding: 10px 14px; border-radius: 12px; line-height: 1.55; }
+  .gz-msg--me { justify-self: end; background: var(--ui-me); color: var(--ui-me-ink); border-bottom-right-radius: 4px; }
+  .gz-msg--bot { justify-self: start; background: var(--ui-soft); border: 1px solid var(--ui-line); border-bottom-left-radius: 4px; color: var(--ui-ink); }
+  .gz-msg--ask { justify-self: start; background: var(--ui-ask); border: 1px solid var(--ui-ask-line); color: var(--ui-ask-ink); }
+  .gz-msg--ask b { display: block; font-weight: 500; }
+  .gz-s { border-radius: 3px; }
+  .gz-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border: 1px solid var(--ui-line); border-radius: 99px; color: var(--ok); font-size: 12px; width: fit-content; }
+  .gz-srcs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gz-src { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border: 1px solid var(--ui-line); border-radius: 9px; background: var(--ui-bg); }
+  .gz-src i { width: 20px; height: 20px; border-radius: 6px; background: var(--ui-me); color: var(--ui-me-ink); display: grid; place-items: center; font-style: normal; flex: none; }
+  .gz-meta { margin-top: 6px; color: var(--ui-muted); }
+  .gz-input { margin-top: 6px; min-height: 40px; border: 1px solid var(--ui-line); border-radius: 10px; display: flex; align-items: center; padding: 0 12px; color: var(--ui-muted); }
+  .gz-card { background: var(--ui-bg); color: var(--ui-ink); border-radius: 12px; padding: 14px 16px; font: 400 13px/1.45 var(--font-text); text-align: left; box-shadow: var(--ui-shadow); }
+  .gz-card h3, .gz-card h4 { margin: 0; font: 500 14px/1.3 var(--font-text); color: var(--ui-ink); letter-spacing: 0; }
+  .gz-card__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .gz-chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 13px; font-weight: 500; background: color-mix(in oklab, var(--ok) 16%, var(--ui-bg)); color: var(--ui-ink); white-space: nowrap; }
+  .gz-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+  .gz-step { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--ui-line); color: var(--ui-ink); }
+  .gz-step i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; background: color-mix(in oklab, var(--ok) 18%, var(--ui-bg)); color: var(--ui-ink); }
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 280px; } }
+  @media (max-width: 639px) { .gz-win__body { grid-template-columns: minmax(0, 1fr); } .gz-side, .gz-main > .gz-msg--me, .gz-meta, .gz-srcs, .gz-input { display: none; } .gz-main { padding: 12px 14px; } }
+
+  /* the four topics: each its own colour on its icon, its tint and its questions */
+  .topic { --tc: var(--topic-res); background: color-mix(in oklab, var(--tc) 9%, var(--bg)); border-color: color-mix(in oklab, var(--tc) 26%, transparent); }
+  .topic--biz { --tc: var(--topic-biz); } .topic--grant { --tc: var(--topic-grant); } .topic--rent { --tc: var(--topic-rent); }
+  .topic__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--tc); color: var(--bg); margin-bottom: var(--s-5); }
+  .topic__icon img { width: 28px; height: 28px; filter: brightness(0) invert(1); }
+  :root[data-theme="dark"] .topic__icon img { filter: brightness(0); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .topic__icon img { filter: brightness(0); } }
+  .topic > h3 { font-size: var(--t-card); }
+  .topic__qs { display: grid; gap: var(--s-2); margin-top: var(--s-5); }
+  .topic__panel { --p-h: auto; min-height: 0; margin-top: var(--s-5); padding: var(--s-4); border-radius: var(--r-md); background: color-mix(in oklab, var(--tc) 22%, var(--bg)); flex: 1 1 auto; }
+  .topic { display: flex; flex-direction: column; }
+  .topic__qs { gap: 0; margin-top: 0; padding: 4px 14px; font-size: 16px; }
+  .topic__qs a:first-child { border-top: 0; }
+  .topic__qs a { display: flex; align-items: flex-start; gap: var(--s-2); min-height: 44px; padding: 10px 0; border-top: 1px solid color-mix(in oklab, var(--tc) 24%, transparent); color: var(--ink); font-size: 16px; line-height: 1.45; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--dur) var(--ease); }
+  .topic__qs a::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--tc); }
+  .topic__qs a:hover { text-decoration-color: var(--tc); }
+  #topics .grid > .topic { grid-column: auto / span 3; }
+  @media (max-width: 1279px) { #topics .grid > .topic { grid-column: auto / span 6; } }
+  @media (max-width: 639px) { #topics .grid > .topic { grid-column: 1 / -1; } .topic__icon { width: 44px; height: 44px; margin-bottom: var(--s-3); } }
+
+  /* the three steps and the trust window */
+  #how .panel { --p-h: 340px; }
+  #how .card > p, #navigator .card > p { color: var(--ink); }
+  .step-num { background: var(--action); color: var(--action-ink); border-color: transparent; }
+  .gz-pane { width: 100%; padding: 16px 18px 24px; display: grid; gap: 10px; }
+  .gz-doc { border: 1px solid var(--ui-line); border-radius: 10px; padding: 10px 12px; background: var(--ui-bg); }
+  .gz-doc.is-hl { border-color: var(--ok); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ok) 18%, transparent); }
+  .gz-doc__t { display: flex; gap: 8px; align-items: flex-start; font-weight: 500; }
+  .gz-doc__t i { flex: none; width: 20px; height: 20px; border-radius: 6px; background: var(--ui-me); color: var(--ui-me-ink); display: grid; place-items: center; font-style: normal; }
+  .gz-doc__t small { display: block; font-weight: 400; color: var(--ui-muted); }
+  .gz-doc__q { margin-top: 8px; color: var(--ui-ink); }
+  .gz-doc__q mark { background: color-mix(in oklab, var(--ok) 18%, transparent); color: inherit; border-radius: 3px; }
+  #trust .trust-frame { --ratio: 100%; }
+  @media (min-width: 1024px) { #trust .trust-frame { --ratio: 0px; height: 620px; } }
+  .trust-list > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-3); align-items: start; }
+  .trust-list > li::before { content: ""; width: 28px; height: 28px; border-radius: 50%; background: var(--tc); -webkit-mask: radial-gradient(circle, #000 5px, transparent 6px); mask: radial-gradient(circle, #000 5px, transparent 6px); }
+  .trust-list > li:nth-child(1) { --tc: var(--topic-res); } .trust-list > li:nth-child(2) { --tc: var(--ok); } .trust-list > li:nth-child(3) { --tc: var(--topic-rent); } .trust-list > li:nth-child(4) { --tc: var(--topic-biz); }
+
+  .statement .t-label { margin-bottom: var(--s-5); }
+
+  #navigator .panel { --p-h: 440px; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #navigator .grid > .card, #how .grid > .card { grid-column: auto / span 4; } #navigator .panel, #how .panel { --p-h: 260px; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #navigator, #how { --h: 2; } }
+  @media (min-width: 1024px) { #lease .frame--split { --ratio: 0px; height: 660px; } }
+  @media (max-width: 639px) { #how .panel { --p-h: 310px; } #navigator .panel { --p-h: 345px; } #lease .ui-doc__note { display: none; } #trust .trust-frame { --ratio: 175%; } }
+  #lease .ui-doc__mark { white-space: normal; }
+  /* the kit fragments take the app window's own colours in both themes (a lit frame resets the ink to the light ground's) */
+  #lease .ui, #navigator .ui { --fx-bg: var(--ui-bg); --fx-surface: var(--ui-soft); --fx-ink: var(--ui-ink); --fx-muted: var(--ui-muted); --fx-accent: var(--ok); --fx-accent-ink: var(--ui-bg); }
+  .hero__art .loop-pause:focus-visible { outline: 3px solid #0b2a30; outline-offset: 2px; }
+  .gz-plan { width: 100%; padding: 16px 18px 24px; }
+  .gz-task { display: grid; gap: 6px; justify-items: start; padding: 10px 0; border-top: 1px solid var(--ui-line); }
+  .gz-tag { padding: 2px 9px; border-radius: 99px; background: color-mix(in oklab, var(--tc) 18%, var(--ui-bg)); color: var(--ui-ink); }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero collage, nav nav-centre, close close-word, footer footer-dark, rhythm surface-pairs (plus the statement on the
+           brand band: the client asked for more colour), buttons arrow, mark initial, palette teal-on-paper (surface lifted to
+           mint, four topic colours, a dark theme), type onest (+ Noto Sans Georgian), ground sky, effect grain-gradient (hero
+           frame), card ground painterly-landscape (how it works)
+     moments: word-highlight in #private (the one sentence on privacy and limits), liquid-type on the close's name
+     language: Georgian in the markup; English from the dictionary at the foot (localStorage "lang", shared with /app) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" data-t="skip">გადასვლა შინაარსზე</a>
+    <a class="nav__logo" href="#top" lang="ka"><span class="mark mark--initial" aria-hidden="true">გ</span>გზამკვლევი</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#topics" data-t="n1">თემები</a></div>
+      <div class="nav__item"><a class="nav__link" href="#how" data-t="n2">როგორ</a></div>
+      <div class="nav__item"><a class="nav__link" href="#trust" data-t="n3">სანდოობა</a></div>
+      <div class="nav__item"><a class="nav__link" href="#navigator" data-t="n4">ნავიგატორი</a></div>
+      <div class="nav__item"><a class="nav__link" href="#lease" data-t="n5">ქირა</a></div>
+    </nav>
+    <div class="nav__actions">
+      <div class="nav__prefs">
+        <div class="langs" role="group" aria-label="ენა / Language"><button type="button" data-lang="ka" lang="ka" aria-pressed="true">ქართ</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div>
+        <button class="theme-btn" type="button" aria-label="ღია ან მუქი ფონი" data-ta="theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
+    </div>
+      <a class="btn btn--primary" href="/app" data-t="ask">დასვით კითხვა</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="მენიუ" data-ta="menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h" data-t="h1">AI-გზამკვლევი საქართველოს კანონებში</h1>
+        <p class="hero__lead" data-t="lead">ჰკითხეთ ბინადრობაზე, ბიზნესის რეგისტრაციაზე, გრანტებზე ან ბინის ქირაზე. მიიღებთ მოკლე პასუხს და ზუსტ მუხლს matsne.gov.ge-დან.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/app"><span data-t="ask">დასვით კითხვა</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#topics" data-t="see">იხილეთ თემები</a></div>
+        <p class="hero__proof" data-t="proof">ქართულად ან ინგლისურად, 4 თემაზე: ბინადრობა, ბიზნესი, გრანტები და ქირა.</p>
+      </div>
+      <div class="hero__art span-6 start-7" data-fx="grain-gradient" data-fx-seed="7" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-params='{"speed":0.25,"grainMotion":0,"calm":0.7}' role="img" aria-label="გზამკვლევი პასუხობს კითხვას ბინის ქვექირავნობაზე სამოქალაქო კოდექსის 549-ე მუხლით" data-ta="heroart">
+        <div class="ly-piece ly-piece--main gz-win" aria-hidden="true">
+          <div class="gz-win__bar"><span class="gz-dots"><i></i><i></i><i></i></span><span><b lang="ka">გზამკვლევი</b> · <span data-t="w_ask">კითხვა</span></span></div>
+          <div class="gz-win__body">
+            <div class="gz-side">
+              <span class="is-on" style="--tc:var(--topic-rent)"><i></i><span data-t="w_t1">კითხვა</span></span><span style="--tc:var(--topic-res)"><i></i><span data-t="w_t2">ცხოვრებისეული ნავიგატორი</span></span><span style="--tc:var(--topic-grant)"><i></i><span data-t="w_t3">ხელშეკრულების შემოწმება</span></span>
+            </div>
+            <div class="gz-main">
+              <div class="gz-msg gz-msg--me" data-t="w_q">შემიძლია ბინა სხვას გავაქირავო?</div>
+              <div class="gz-msg gz-msg--bot"><span class="gz-s is-ok" data-t="w_a1">სამოქალაქო კოდექსის 549-ე მუხლის მიხედვით, ბინას სხვას გამქირავებლის თანხმობის გარეშე ვერ გააქირავებთ.</span> <span class="gz-s is-ok" data-t="w_a2">დამქირავებლის ოჯახის წევრი მესამე პირად არ ითვლება.</span><div class="gz-meta" data-t="w_topic">ქირავნობა</div></div>
+              <div class="gz-srcs"><span class="gz-src"><i>1</i><span data-t="w_s1">სამოქალაქო კოდექსი, მუხლი 549</span></span><span class="gz-src"><i>2</i><span data-t="w_s2">სამოქალაქო კოდექსი, მუხლი 550</span></span></div>
+              <div class="gz-input" data-t="w_in">თქვენი კითხვა…</div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note gz-card" aria-hidden="true" data-ly-steps="700">
+          <div class="gz-card__row"><h3 data-t="w_how">როგორ ვიპოვე</h3><span class="gz-chip" data-step data-step-at="3" data-t="w_ready">პასუხი მზადაა</span></div>
+          <div class="gz-step" data-step><i>1</i><span data-t="w_h1">თემა: ქირავნობა</span></div>
+          <div class="gz-step" data-step><i>2</i><span data-t="w_h2">მოვძებნე სამოქალაქო კოდექსში</span></div>
+          <div class="gz-step" data-step><i>3</i><span data-t="w_h3">ვიპოვე მუხლი 549</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="topics" style="--hm: 2" aria-labelledby="topics-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="topics-h"><span data-t="tp_h">4 თემა, რომელზეც პასუხობს.</span> <span class="muted" data-t="tp_m">აირჩიეთ კითხვა და ის აპში გაიხსნება.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card topic m-nolift">
+          <span class="topic__icon"><img src="assets/icons/ui-plane.svg" alt="" width="28" height="28"></span>
+          <h3 data-t="tp_1">ბინადრობა და მოქალაქეობა</h3>
+          <div class="panel topic__panel"><div class="ui gz-card topic__qs">
+            <a href="/app?q=%E1%83%A0%E1%83%9D%E1%83%92%E1%83%9D%E1%83%A0%20%E1%83%9B%E1%83%98%E1%83%95%E1%83%98%E1%83%A6%E1%83%9D%20%E1%83%91%E1%83%98%E1%83%9C%E1%83%90%E1%83%93%E1%83%A0%E1%83%9D%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9C%E1%83%94%E1%83%91%E1%83%90%E1%83%A0%E1%83%97%E1%83%95%E1%83%90%20%E1%83%A1%E1%83%90%E1%83%9B%E1%83%A3%E1%83%A8%E1%83%90%E1%83%9D%E1%83%93%3F" data-t="q11" data-qen="How do I get a residence permit for work?">როგორ მივიღო ბინადრობის ნებართვა სამუშაოდ?</a>
+            <a href="/app?q=%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%A8%E1%83%94%E1%83%A3%E1%83%AB%E1%83%9A%E1%83%98%E1%83%90%20%E1%83%9B%E1%83%9D%E1%83%A5%E1%83%90%E1%83%9A%E1%83%90%E1%83%A5%E1%83%94%E1%83%9D%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%A6%E1%83%94%E1%83%91%E1%83%90%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%90%E1%83%A0%E1%83%A2%E1%83%98%E1%83%95%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%AC%E1%83%94%E1%83%A1%E1%83%98%E1%83%97%3F" data-t="q12" data-qen="Who can get citizenship by the simplified procedure?">ვის შეუძლია მოქალაქეობის მიღება გამარტივებული წესით?</a>
+          </div></div>
+        </article>
+        <article class="card topic topic--biz m-nolift">
+          <span class="topic__icon"><img src="assets/icons/ui-landmark.svg" alt="" width="28" height="28"></span>
+          <h3 data-t="tp_2">ბიზნესი და საჯარო სერვისები</h3>
+          <div class="panel topic__panel"><div class="ui gz-card topic__qs">
+            <a href="/app?q=%E1%83%A0%E1%83%90%E1%83%9B%E1%83%93%E1%83%94%E1%83%9C%E1%83%98%20%E1%83%AE%E1%83%9C%E1%83%98%E1%83%97%20%E1%83%92%E1%83%90%E1%83%98%E1%83%AA%E1%83%94%E1%83%9B%E1%83%90%20%E1%83%91%E1%83%98%E1%83%9D%E1%83%9B%E1%83%94%E1%83%A2%E1%83%A0%E1%83%98%E1%83%A3%E1%83%9A%E1%83%98%20%E1%83%9E%E1%83%90%E1%83%A1%E1%83%9E%E1%83%9D%E1%83%A0%E1%83%A2%E1%83%98%3F" data-t="q21" data-qen="How long is a biometric passport valid?">რამდენი ხნით გაიცემა ბიომეტრიული პასპორტი?</a>
+            <a href="/app?q=%E1%83%A0%E1%83%9D%E1%83%92%E1%83%9D%E1%83%A0%20%E1%83%93%E1%83%90%E1%83%95%E1%83%A0%E1%83%94%E1%83%92%E1%83%98%E1%83%A1%E1%83%A2%E1%83%A0%E1%83%98%E1%83%A0%E1%83%93%E1%83%94%20%E1%83%98%E1%83%9C%E1%83%93%E1%83%98%E1%83%95%E1%83%98%E1%83%93%E1%83%A3%E1%83%90%E1%83%9A%E1%83%A3%E1%83%A0%20%E1%83%9B%E1%83%94%E1%83%AC%E1%83%90%E1%83%A0%E1%83%9B%E1%83%94%E1%83%93%3F" data-t="q22" data-qen="How do I register as an individual entrepreneur?">როგორ დავრეგისტრირდე ინდივიდუალურ მეწარმედ?</a>
+          </div></div>
+        </article>
+        <article class="card topic topic--grant m-nolift">
+          <span class="topic__icon"><img src="assets/icons/ui-sprout.svg" alt="" width="28" height="28"></span>
+          <h3 data-t="tp_3">გრანტები და დაფინანსება</h3>
+          <div class="panel topic__panel"><div class="ui gz-card topic__qs">
+            <a href="/app?q=%E1%83%A0%E1%83%90%20%E1%83%92%E1%83%A0%E1%83%90%E1%83%9C%E1%83%A2%E1%83%94%E1%83%91%E1%83%98%20%E1%83%90%E1%83%A0%E1%83%A1%E1%83%94%E1%83%91%E1%83%9D%E1%83%91%E1%83%A1%20%E1%83%A2%E1%83%94%E1%83%A5%E1%83%9C%E1%83%9D%E1%83%9A%E1%83%9D%E1%83%92%E1%83%98%E1%83%A3%E1%83%A0%E1%83%98%20%E1%83%A1%E1%83%A2%E1%83%90%E1%83%A0%E1%83%A2%E1%83%90%E1%83%9E%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%3F" data-t="q31" data-qen="Which grants exist for tech startups?">რა გრანტები არსებობს ტექნოლოგიური სტარტაპებისთვის?</a>
+            <a href="/app?q=%E1%83%90%E1%83%A0%E1%83%A1%E1%83%94%E1%83%91%E1%83%9D%E1%83%91%E1%83%A1%20%E1%83%97%E1%83%90%E1%83%9C%E1%83%90%E1%83%93%E1%83%90%E1%83%A4%E1%83%98%E1%83%9C%E1%83%90%E1%83%9C%E1%83%A1%E1%83%94%E1%83%91%E1%83%90%20%E1%83%A4%E1%83%94%E1%83%A0%E1%83%9B%E1%83%94%E1%83%A0%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%E1%83%97%E1%83%95%E1%83%98%E1%83%A1%3F" data-t="q32" data-qen="Is there co-financing for farmers?">არსებობს თანადაფინანსება ფერმერებისთვის?</a>
+          </div></div>
+        </article>
+        <article class="card topic topic--rent m-nolift">
+          <span class="topic__icon"><img src="assets/icons/ui-house.svg" alt="" width="28" height="28"></span>
+          <h3 data-t="tp_4">ბინის ქირა</h3>
+          <div class="panel topic__panel"><div class="ui gz-card topic__qs">
+            <a href="/app?q=%E1%83%A8%E1%83%94%E1%83%9B%E1%83%98%E1%83%AB%E1%83%9A%E1%83%98%E1%83%90%20%E1%83%91%E1%83%98%E1%83%9C%E1%83%90%20%E1%83%A1%E1%83%AE%E1%83%95%E1%83%90%E1%83%A1%20%E1%83%92%E1%83%90%E1%83%95%E1%83%90%E1%83%A5%E1%83%98%E1%83%A0%E1%83%90%E1%83%95%E1%83%9D%3F" data-t="q41" data-qen="Can I sublet my flat?">შემიძლია ბინა სხვას გავაქირავო?</a>
+            <a href="/app?q=%E1%83%A8%E1%83%94%E1%83%A3%E1%83%AB%E1%83%9A%E1%83%98%E1%83%90%20%E1%83%92%E1%83%90%E1%83%9B%E1%83%A5%E1%83%98%E1%83%A0%E1%83%90%E1%83%95%E1%83%94%E1%83%91%E1%83%94%E1%83%9A%E1%83%A1%20%E1%83%A9%E1%83%94%E1%83%9B%E1%83%98%20%E1%83%93%E1%83%94%E1%83%9E%E1%83%9D%E1%83%96%E1%83%98%E1%83%A2%E1%83%98%20%E1%83%93%E1%83%90%E1%83%98%E1%83%A2%E1%83%9D%E1%83%95%E1%83%9D%E1%83%A1%3F" data-t="q42" data-qen="Can the landlord keep my deposit?">შეუძლია გამქირავებელს ჩემი დეპოზიტი დაიტოვოს?</a>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" style="--hm: 2" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h" data-t="hw_h">პასუხი 3 ნაბიჯში</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">1</span>
+          <h3 data-t="hw_1">დასვით კითხვა</h3>
+          <p data-t="hw_1p">ქართულად ან ინგლისურად, ისე, როგორც მეგობარს ჰკითხავდით. საჭიროებისას დაგაზუსტებთ.</p>
+          <div class="panel" data-fx="painterly-landscape" data-fx-seed="31" data-fx-palette='{"bg":"#a3b0b6","accent":"#c49a6c"}' data-fx-params='{"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62,"drift":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:330px;--ax:max(24px, 50% - 165px);--ay:40px;--ay-sm:20px">
+              <div class="gz-card gz-pane" aria-hidden="true">
+                <div class="gz-msg gz-msg--me" data-t="c_q">როგორ მივიღო ბინადრობის ნებართვა?</div>
+                <div class="gz-msg gz-msg--ask"><b data-t="c_fb">დამაზუსტებელი კითხვა</b><span data-t="c_f">რის საფუძველზე გსურთ საქართველოში ცხოვრება: სამუშაო, სწავლა, ოჯახი, ინვესტიცია თუ ქონება?</span></div>
+                <div class="gz-msg gz-msg--me" data-t="c_r">სამუშაოდ, თბილისში შემომთავაზეს სამსახური.</div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">2</span>
+          <h3 data-t="hw_2">მიიღეთ პასუხი მუხლით</h3>
+          <p data-t="hw_2p">მოკლე პასუხი და ზუსტი მუხლი. პასუხს ერთი-ორი წუთი შეიძლება დასჭირდეს.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:330px;--ax:max(24px, 50% - 165px);--ay:40px;--ay-sm:20px">
+              <div class="gz-card gz-pane" aria-hidden="true">
+                <div class="gz-msg gz-msg--bot"><span class="gz-s is-ok" data-t="c_a1">სამუშაო ბინადრობის ნებართვისთვის სააგენტოს მიმართავთ პირადად ან უფლებამოსილი წარმომადგენლის მეშვეობით.</span> <span class="gz-s is-part" data-t="c_a2">საჭიროა მთავრობის დადგენილებით განსაზღვრული დოკუმენტები.</span></div>
+                <div class="gz-srcs"><span class="gz-src"><i>1</i><span data-t="c_s1">უცხოელთა სამართლებრივი მდგომარეობის შესახებ, მუხლი 15</span></span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <span class="step-num">3</span>
+          <h3 data-t="hw_3">შეამოწმეთ წყარო</h3>
+          <p data-t="hw_3p">პასუხის ქვეშ ჩანს, რამდენი წინადადებაა დადასტურებული კანონით. წყარო ერთი დაჭერით იხსნება.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:330px;--ax:max(24px, 50% - 165px);--ay:40px;--ay-sm:20px">
+              <div class="gz-card gz-pane" aria-hidden="true">
+                <span class="gz-badge" data-t="lg_badge">✓ შემოწმდა კანონთან: 1 / 2 წინადადება დადასტურებულია</span>
+                <div class="gz-doc is-hl"><div class="gz-doc__t"><i>1</i><span data-t="c_s1b">უცხოელთა სამართლებრივი მდგომარეობის შესახებ, მუხლი 15<small>matsne.gov.ge</small></span></div>
+                  <div class="gz-doc__q" data-t="c_quote"><mark>სამუშაო ბინადრობის ნებართვის მისაღებად უცხოელი სააგენტოს წარუდგენს საქართველოს მთავრობის დადგენილებით განსაზღვრულ დოკუმენტებს.</mark></div></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="trust" aria-labelledby="trust-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="trust-h" data-t="tr_h">პასუხები, რომლებიც კანონს ემყარება</h2>
+          <ul class="rows trust-list">
+            <li><span class="rows__name" data-t="tr_1">ყოველ პასუხს ახლავს ზუსტი მუხლი matsne.gov.ge-დან ან იუსტიციის სახლიდან</span></li>
+            <li><span class="rows__name" data-t="tr_2">ყოველი პასუხი მოწმდება კანონთან; ერთი დაჭერით ნახავთ, რომელი წინადადებაა დადასტურებული</span></li>
+            <li><span class="rows__name" data-t="tr_3">როცა არ იცის, პირდაპირ გეტყვით და არ გამოიცნობს</span></li>
+            <li><span class="rows__name" data-t="tr_4">თუ სიტუაცია ბუნდოვანია, დამაზუსტებელ კითხვას დაგისვამთ</span></li>
+          </ul>
+        </div>
+        <div class="frame frame--split frame--lit trust-frame span-6 start-7" role="img" aria-label="ორი პასუხი: ერთი სამოქალაქო კოდექსის 558-ე მუხლით, მეორე კი ამბობს, რომ ინფორმაცია არ აქვს" data-ta="trustart">
+          <div class="stage stage--fade-b"><div class="at-corner to-edge" style="--ax:40px;--ay:40px;right:40px">
+            <div class="gz-card gz-pane" aria-hidden="true">
+              <div class="gz-msg gz-msg--me" data-t="t_q1">შეუძლია გამქირავებელს ხელშეკრულების ვადამდე შეწყვეტა, თუ ქირას არ ვიხდი?</div>
+              <div class="gz-msg gz-msg--bot"><span class="gz-s is-ok" data-t="t_a1">დიახ, თუ სამი თვის განმავლობაში ქირას არ გადაიხდით, გამქირავებელს შეუძლია ხელშეკრულების ვადამდე შეწყვეტა, სამოქალაქო კოდექსის 558-ე მუხლის მიხედვით.</span></div>
+              <div class="gz-srcs"><span class="gz-src"><i>1</i><span data-t="t_s1">სამოქალაქო კოდექსი, მუხლი 558</span></span></div>
+              <div class="gz-msg gz-msg--me" data-t="t_q2">რა არის სიჩქარის ლიმიტი საქართველოს მაგისტრალებზე?</div>
+              <div class="gz-msg gz-msg--bot" data-t="t_a2">ამის შესახებ ინფორმაცია ჩემს დოკუმენტებში არ მაქვს. გთხოვთ, მიმართოთ სპეციალისტს.</div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement ground-inverse" id="private" data-moment="word-highlight" aria-label="კონფიდენციალურობა" data-ta="priv">
+    <div class="wrap">
+      <p class="t-label" data-t="pv_l">კონფიდენციალურობა და საზღვრები</p>
+      <p class="mo-wh__text" data-t="pv">თქვენი კითხვები და დოკუმენტები ამ კომპიუტერზე რჩება და ინტერნეტში არ იგზავნება. გზამკვლევი არ არის იურიდიული კონსულტაცია: მნიშვნელოვანი გადაწყვეტილების წინ <strong>მიმართეთ იურისტს</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="navigator" style="--hm: 2" aria-labelledby="navigator-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="navigator-h" data-t="nv_h">ცხოვრებისეული ნავიგატორი 1 სიაში</h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4 m-nolift">
+          <h3 data-t="nv_1">აღწერეთ სიტუაცია</h3>
+          <p data-t="nv_1p">მაგალითად: გადმოვდივარ თბილისში, მინდა IT კომპანიის გახსნა და ბინის დაქირავება.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:40px;--ay-sm:20px">
+              <div class="gz-card gz-pane" aria-hidden="true">
+                <div class="gz-card__row"><h4 data-t="nv_app">ცხოვრებისეული ნავიგატორი</h4></div>
+                <div class="gz-msg gz-msg--me" data-t="nv_q">უცხოელი ვარ, გადმოვდივარ თბილისში, მინდა IT კომპანიის გახსნა და ბინის დაქირავება</div>
+                <div class="gz-input" data-t="nv_in">აღწერეთ თქვენი სიტუაცია…</div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <h3 data-t="nv_2">მიიღეთ პირადი გეგმა</h3>
+          <p data-t="nv_2p">ყოველი ამოცანა ცალკე მუშავდება, თავისი წყაროებით.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:40px;--ay-sm:20px">
+              <div class="gz-card gz-plan" aria-hidden="true">
+                <div class="gz-card__row"><h4 data-t="nv_plan">თქვენი გეგმა</h4><span class="gz-chip" data-t="nv_n">3 ამოცანა</span></div>
+                <div class="gz-task" style="--tc:var(--topic-res)"><span class="gz-tag" data-t="nv_t1">ბინადრობა</span><span data-t="nv_t1q">გადმოსვლა თბილისში</span></div>
+                <div class="gz-task" style="--tc:var(--topic-biz)"><span class="gz-tag" data-t="nv_t2">ბიზნესი</span><span data-t="nv_t2q">IT კომპანიის გახსნა</span></div>
+                <div class="gz-task" style="--tc:var(--topic-rent)"><span class="gz-tag" data-t="nv_t3">ქირა</span><span data-t="nv_t3q">ბინის დაქირავება</span></div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-4 m-nolift">
+          <h3 data-t="nv_3">დაამატეთ კალენდარში</h3>
+          <p data-t="nv_3p">ჩამოტვირთეთ გეგმა .ics ფაილად და გახსენით ნებისმიერ კალენდარში.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:40px;--ay-sm:20px">
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head"><div class="ui-title" data-t="nv_plan2">თქვენი გეგმა</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count data-t="nv_c">2 / 4</div></div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.5"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-t="nv_c1">ბინადრობის ნებართვა</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-t="nv_c2">კომპანიის რეგისტრაცია</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-t="nv_c3">ბინის დაქირავება</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label" data-t="nv_c4">კალენდარში დამატება (.ics)</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="lease" aria-labelledby="lease-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="lease-h" data-t="ls_h">ქირის ხელშეკრულების შემოწმება</h2>
+          <p class="t-lead" data-t="ls_p">ატვირთეთ ან ჩასვით ხელშეკრულება. გზამკვლევი იპოვის სარისკო პუნქტებს, მოგიყვანთ სამოქალაქო კოდექსის მუხლს და გეტყვით, რა ჰკითხოთ გამქირავებელს.</p>
+          <ul class="rows">
+            <li><span class="rows__name" data-t="ls_1">დეპოზიტი, რომელიც არ ბრუნდება, ან მოშლა გაფრთხილების გარეშე</span></li>
+            <li><span class="rows__name" data-t="ls_2">ქირის ცალმხრივი გაზრდა, ჯარიმები, ყველა რემონტი თქვენზე</span></li>
+            <li><span class="rows__name" data-t="ls_3">ანგარიში, რომელსაც ჩამოტვირთავთ და შეინახავთ</span></li>
+          </ul>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7" role="img" aria-label="ქირის ხელშეკრულება სამი მონიშნული პუნქტით; მოშლა გაფრთხილების გარეშე შედარებულია სამოქალაქო კოდექსის 561-ე მუხლთან" data-ta="leaseart">
+          <div class="stage stage--fade-b"><div class="at-corner to-edge" style="--ax:40px;--ay:40px" data-ui-loop>
+            <div class="ui ui-doc" data-ui="doc">
+              <article class="ui-doc__page">
+                <div class="ui-doc__label" data-t="d_l">ბინის ქირავნობის ხელშეკრულება</div>
+                <div class="ui-doc__title" data-t="d_t">პირობები</div>
+                <div class="ui-doc__text" data-t="d_2">2. ქირა შეადგენს 1500 ლარს თვეში და გადაიხდება ყოველი თვის 5 რიცხვამდე.</div>
+                <div class="ui-doc__text" data-t="d_5">5. გამქირავებელს შეუძლია ხელშეკრულების მოშლა <mark class="ui-doc__mark is-on">ნებისმიერ დროს, გაფრთხილების გარეშე</mark>.</div>
+                <div class="ui-doc__text" data-t="d_6">6. <mark class="ui-doc__mark">ყველა სახის რემონტი</mark> ეკისრება დამქირავებელს.</div>
+                <div class="ui-doc__text" data-t="d_7">7. ქირის დაგვიანებისას დამქირავებელი იხდის <mark class="ui-doc__mark">პირგასამტეხლოს</mark>, დღეში 200 ლარს.</div>
+                <div class="ui-doc__text" data-t="d_8">8. ბინაში შინაური ცხოველების ყოლა დასაშვებია.</div>
+              </article>
+              <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+                <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind data-t="d_k">სარისკო პუნქტი</span></div>
+                <div class="ui-doc__msg" data-doc-msg data-t="d_m">გაფრთხილების ვადა სამი თვეა, თუ სხვა რამ არ არის შეთანხმებული.</div>
+                <div class="ui-doc__where" data-doc-where data-t="d_w">სამოქალაქო კოდექსი, მუხლი 561</div>
+              </aside>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h" data-t="cl_h">ჰკითხეთ საქართველოს კანონებზე</h2><p class="t-lead" data-t="cl_p">ქართულად ან ინგლისურად, პასუხი ზუსტი მუხლით.</p></div>
+        <a class="btn btn--primary" href="/app"><span data-t="ask">დასვით კითხვა</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word mo-lt__type" data-moment="liquid-type" aria-hidden="true" lang="ka">გზამკვლევი</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top" lang="ka">გზამკვლევი</a>
+          <p class="footer__lede" data-t="ft_l">მოკლე პასუხები ქართულ კანონებზე, ზუსტი მუხლით.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3 data-t="ft_1">დახმარება</h3><ul><li><a href="#topics" data-t="n1">თემები</a></li><li><a href="#how" data-t="n2">როგორ</a></li><li><a href="#trust" data-t="n3">სანდოობა</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-t="ft_2">ხელსაწყოები</h3><ul><li><a href="#navigator" data-t="n4">ნავიგატორი</a></li><li><a href="#lease" data-t="n5">ქირა</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-t="ft_3">კონფიდენციალურობა</h3><ul><li><a href="#private" data-t="ft_3a">ოფლაინ</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span data-t="ft_legal">&copy; 2026 გზამკვლევი · სასწავლო პროექტი, HIGGS „AI Agents“ კურსი. არ არის იურიდიული კონსულტაცია.</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Georgian is written in the page; English comes from here. The choice is kept under "lang" (shared with /app); a switch
+   reloads the page, so the drawn app windows start over in the new language. The theme follows the system until a click. */
+(function () {
+  const EN = {
+    skip: "Skip to content", n1: "Topics", n2: "How", n3: "Trust", n4: "Navigator", n5: "Lease", ask: "Ask a question",
+    h1: "AI guide to Georgian law and public services",
+    lead: "Ask about residence permits, registering a business, grants or renting a flat. You get a short answer and the exact article from matsne.gov.ge.",
+    see: "See the topics", proof: "In Georgian or English, on 4 topics: residence, business, grants and renting.",
+    w_ask: "Ask", w_t1: "Ask", w_t2: "Life navigator", w_t3: "Check my lease", w_q: "Can I sublet my flat?",
+    w_a1: "According to Civil Code Article 549, you cannot sublet your apartment without the landlord's permission.",
+    w_a2: "A family member of the tenant is not considered a third person.", w_topic: "renting",
+    w_s1: "Civil Code, Article 549", w_s2: "Civil Code, Article 550", w_in: "Your question…",
+    w_how: "How I found this", w_ready: "Answer ready", w_h1: "Topic: renting", w_h2: "Searched the Civil Code", w_h3: "Found Article 549",
+    tp_h: "4 topics it answers.", tp_m: "Pick a question and it opens in the app.",
+    tp_1: "Residence and citizenship", tp_2: "Business and public services", tp_3: "Grants and funding", tp_4: "Renting a flat",
+    hw_h: "An answer in 3 steps",
+    hw_1: "Ask your question", hw_1p: "In Georgian or English, the way you would ask a friend. It asks back when it needs to.",
+    hw_2: "Get the answer and its article", hw_2p: "A short answer with the exact article. It can take a minute or two.",
+    hw_3: "Check the source", hw_3p: "Under each answer you see how many of its sentences the law confirms. The source opens in one click.",
+    c_q: "How do I get a residence permit?", c_fb: "Follow-up question",
+    c_f: "On what basis do you want to live in Georgia: work, study, family, investment or property?",
+    c_r: "For work, I got a job offer in Tbilisi.",
+    c_a1: "To obtain a work residence permit, you apply to the Agency in person or through an authorised representative.",
+    c_a2: "You must submit the documents set by an ordinance of the Government.",
+    c_s1: "Law on the Legal Status of Aliens, Article 15", c_s1b: "Law on the Legal Status of Aliens, Article 15<small>matsne.gov.ge</small>",
+    lg_badge: "✓ Checked against the law: 1 of 2 sentences confirmed",
+    c_quote: "<mark>To obtain a work residence permit, an alien shall submit to the Agency the documents determined by an ordinance of the Government of Georgia.</mark>",
+    tr_h: "Answers backed by the law",
+    tr_1: "Every answer links the exact article on matsne.gov.ge or from the Public Service Hall",
+    tr_2: "Every answer is checked against the law; one click shows which sentences are confirmed",
+    tr_3: "When it does not know, it says so instead of guessing",
+    tr_4: "When your situation is unclear, it asks you a follow-up question",
+    t_q1: "Can the landlord end the lease early if I don't pay the rent?",
+    t_a1: "Yes, the landlord can end the lease early if you don't pay the rent for three months, according to Civil Code, Article 558.",
+    t_s1: "Civil Code, Article 558", t_q2: "What is the speed limit on Georgian highways?",
+    t_a2: "I don't have information about this in my documents. Please consult a specialist.",
+    pv_l: "Privacy and limits",
+    pv: "Your questions and documents stay on this computer: nothing is sent to the internet. Gzamkvlevi is not legal advice, so before an important decision, <strong>talk to a lawyer</strong>.",
+    nv_h: "Life navigator in 1 checklist",
+    nv_1: "Describe your situation", nv_1p: "For example: moving to Tbilisi, opening an IT company and renting a flat.",
+    nv_app: "Life navigator", nv_q: "I'm a foreigner moving to Tbilisi, I want to open an IT company and rent a flat", nv_in: "Describe your situation…",
+    nv_2: "Get your personal plan", nv_2p: "Each task is worked out on its own, with its own sources.",
+    nv_plan: "Your plan", nv_n: "3 tasks", nv_t1: "residence", nv_t1q: "Moving to Tbilisi", nv_t2: "business", nv_t2q: "Opening an IT company", nv_t3: "renting", nv_t3q: "Renting a flat",
+    nv_3: "Add it to your calendar", nv_3p: "Download the plan as an .ics file and open it in any calendar.",
+    nv_plan2: "Your plan", nv_c: "2 of 4", nv_c1: "Residence permit", nv_c2: "Register the company", nv_c3: "Rent a flat", nv_c4: "Add to calendar (.ics)",
+    ls_h: "Lease checker for risky clauses",
+    ls_p: "Upload or paste your lease. Gzamkvlevi finds risky clauses, quotes the matching Civil Code article and tells you what to ask the landlord.",
+    ls_1: "A deposit that is never returned, or termination without notice", ls_2: "One-sided rent rises, penalties, all repairs on you", ls_3: "A report you can download and keep",
+    d_l: "Lease contract, a flat in Tbilisi", d_t: "Terms",
+    d_2: "2. The rent is 1,500 GEL a month, paid by the 5th of each month.",
+    d_5: '5. The landlord may end the contract <mark class="ui-doc__mark is-on">at any time, without notice</mark>.',
+    d_6: '6. <mark class="ui-doc__mark">All repairs of any kind</mark> are on the tenant.',
+    d_7: '7. Late rent costs the tenant a <mark class="ui-doc__mark">penalty</mark> of 200 GEL a day.',
+    d_8: "8. Pets are allowed in the flat.", d_k: "Risky clause", d_m: "Notice is three months unless agreed otherwise.", d_w: "Civil Code, Article 561",
+    cl_h: "Ask about Georgian law", cl_p: "In Georgian or English, with the exact article attached.",
+    ft_l: "Short answers about Georgian law, with the exact article.", ft_1: "Help", ft_2: "Tools", ft_3: "Privacy", ft_3a: "Offline",
+    ft_legal: "&copy; 2026 Gzamkvlevi · a student project for the HIGGS “AI Agents” course. Not legal advice."
+  };
+  const EN_ARIA = {
+    theme: "Light or dark theme", menu: "Menu", priv: "Privacy",
+    heroart: "Gzamkvlevi answering “Can I sublet my flat?” with Civil Code Article 549",
+    trustart: "Two answers: one backed by Civil Code Article 558, and one that says it has no information",
+    leaseart: "A lease with three clauses marked; termination without notice is checked against Civil Code Article 561"
+  };
+  const d = document.documentElement, store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  let lang = "ka"; try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch (e) {}
+  if (lang === "en") {
+    d.lang = "en";
+    document.title = "Gzamkvlevi: AI guide to Georgian law and public services";
+    document.querySelectorAll("[data-t]").forEach(el => { const v = EN[el.dataset.t]; if (v !== undefined) el.innerHTML = v; });
+    document.querySelectorAll("[data-ta]").forEach(el => { const v = EN_ARIA[el.dataset.ta]; if (v) el.setAttribute("aria-label", v); });
+    document.querySelectorAll("[data-qen]").forEach(a => a.textContent = a.dataset.qen);
+  }
+  // each example question opens the app with that question in the box
+  document.querySelectorAll(".topic__qs a").forEach(a => a.href = "/app?q=" + encodeURIComponent(a.textContent.trim()));
+  document.querySelectorAll(".langs button").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    b.addEventListener("click", () => { if (b.dataset.lang !== lang) { store("lang", b.dataset.lang); location.reload(); } });
+  });
+  const isDark = () => d.dataset.theme ? d.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.querySelector(".theme-btn").addEventListener("click", () => {
+    const t = isDark() ? "light" : "dark"; d.dataset.theme = t; d.dataset.tone = t; store("theme", t);
+  });
+})();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,873 @@
+[
+ {
+  "kind": "hand",
+  "question": "Can the landlord end the lease early if I don't pay the rent?",
+  "topic": "rental",
+  "routed": "rental",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_civil_code"
+  ],
+  "trace": [
+   "supervisor → rental agent",
+   "search_civil_code(\"Can the landlord end the lease early if I don't pay the rent\") → best match 0.73",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "Yes. The landlord can end the lease early if you do not pay the rent for three months. This is provided under Civil Code, Article 558.",
+  "seconds": 32.0,
+  "supported": 0.33,
+  "correct": true
+ },
+ {
+  "kind": "hand",
+  "question": "Must the landlord keep the flat in usable condition during the lease?",
+  "topic": "rental",
+  "routed": "rental",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_civil_code"
+  ],
+  "trace": [
+   "supervisor → rental agent",
+   "search_civil_code(\"Must the landlord keep the flat in usable condition during t\") → best match 0.67",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "Yes. According to Civil Code, Article 532, the lessor shall transfer to the lessee the rented thing in a condition fit for the use specified under the contract and shall maintain the object in that condition during the entire period of the rental contract.",
+  "seconds": 36.5,
+  "supported": 0.5,
+  "correct": true
+ },
+ {
+  "kind": "hand",
+  "question": "რას ნიშნავს ქირავნობის ხელშეკრულება?",
+  "topic": "rental",
+  "routed": "rental",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_civil_code"
+  ],
+  "trace": [
+   "supervisor → rental agent",
+   "search_civil_code(\"რას ნიშნავს ქირავნობის ხელშეკრულება?\") → best match 0.65",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "ქირავნობის ხელშეკრულება ნიშნავს მოვალეთა და გამომწერებლების შორის შედგენილ შე約, რომელზეც დაფუძნებულია ქირავნობის ურთიერთობა. ხელშეკრულების გასატარებლად მოწყობილია ნივთის სარგებლობის გადაცემა და ქირაზე შეკვეთა. ხელშეკრულება უნდა გაფორმდეს წერილობით, განსაზღვრული ვადით, ხოლო მიწის ნაკვეთის ქირავნობის შემთხვევაში — ერთ წელზე მეტი ვადით. ურთიერთობა შეწყდება ვადის გასვლის შემდეგ, ხოლო თუ ქირავნობის ვადა არ არის განსაზღვრული — ხელშეკრულების მოშლის გაკეთებით.",
+  "seconds": 156.5,
+  "supported": 0.5,
+  "correct": true
+ },
+ {
+  "kind": "hand",
+  "question": "შემიძლია ბინა სხვას გავაქირავო გამქირავებლის თანხმობის გარეშე?",
+  "topic": "rental",
+  "routed": "rental",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_civil_code"
+  ],
+  "trace": [
+   "supervisor → rental agent",
+   "search_civil_code(\"შემიძლია ბინა სხვას გავაქირავო გამქირავებლის თანხმობის გარეშ\") → best match 0.69",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "კანონით დამტკიცებულია, რომ ქვექირავნობაზე გამქირავებლის თანხმობა საჭიროა. შესაძლებელია ბინა სხვას გაქირავო დამქირავებლის თანხმობის გარეშე, მხოლოდ თუ დამქირავებლისათვის ქვემოქირავნე წარმოადგენს არასასურველ პიროვნებას, ან საცხოვრებელი სადგომი ზედმეტად გადაიტვირთა, ან სხვა მიზეზების გამო. საჭიროა შემდეგი დოკუმენტები: ქვექირავნობის თანხმობა, საცხოვრებელი სადგომის შესახებ ინფორმაცია.",
+  "seconds": 138.8,
+  "supported": 0.33,
+  "correct": true
+ },
+ {
+  "kind": "hand",
+  "question": "ვის შეუძლია საქართველოს მოქალაქეობის გამარტივებული წესით მიღება?",
+  "topic": "immigration",
+  "routed": "immigration",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "check_residence_options"
+  ],
+  "trace": [
+   "supervisor → immigration agent",
+   "check_residence_options(\"ვის შეუძლია საქართველოს მოქალაქეობის გამარტივებული წესით მიღ\") → best match 0.79",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "საქართველოს მოქალაქეობის გამარტივებული წესით შეიძლება მიღონ:\n\n- დაქორწინებული პირი, რომელიც ცხოვრობს საქართველოში კანონიერ საფუძველზე და განცხადების წარდგენის დღემდე ბოლო 5 წელის განმავლობაში;\n- რეპატრიანტის სტატუსის მქონე პირი.",
+  "seconds": 139.2,
+  "supported": 0.33,
+  "correct": true
+ },
+ {
+  "kind": "hand",
+  "question": "რას აფინანსებს პროგრამა „აწარმოე საქართველოში“?",
+  "topic": "grants",
+  "routed": "grants",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_grant_documents"
+  ],
+  "trace": [
+   "supervisor → grants agent",
+   "search_grant_documents(\"რას აფინანსებს პროგრამა „აწარმოე საქართველოში“?\") → best match 0.62",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "პროგრამა „აწარმოე საქართველოში“ ფინანსდება სახელმწიფო ბიუჯეტით, სააგენტოსთვის გათვალისწინებული ასიგნებებით და სააგენტოს კრედიტის უზრუნველყოფის თანამონაწილეობის ქვეანგარიშზე არსებული გამოთავისუფლებული სახსრებით. პროგრამის ფარგლებში დამატებით შეიძლება დაფინანსდეს საერთაშორისო და დონორი ორგანიზაციების, ასევე, კანონმდებლობით ნებადართული სხვა სახსრებით.",
+  "seconds": 140.1,
+  "supported": 0.5,
+  "correct": true
+ },
+ {
+  "kind": "hand",
+  "question": "რა არის GITA-ს ინოვაციური სტარტაპების აქსელერაციის პროგრამა?",
+  "topic": "grants",
+  "routed": "grants",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "match_programs"
+  ],
+  "trace": [
+   "supervisor → grants agent",
+   "match_programs(\"რა არის GITA-ს ინოვაციური სტარტაპების აქსელერაციის პროგრამა?\") → best match 0.72",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "GITA-ს ინოვაციური სტარტაპების აქსელერაციის პროგრამა შედგება ორისა და თხუთხმეტის ფაზისაგან. პროგრამის მიზანია საქართველოს სტარტაპ ეკოსისტემის გაძლიერება, ინოვაციური და ტექნოლოგიური ბიზნესიდეების მქონე სტარტაპების საინვესტიციო პოტენციალის გაძლიერება და გლობალურ ბაზარზე გასვლის ხელშეწყობა. პროგრამა შედგება ორისა და თხუთხმეტის ფაზისაგან: I ფაზა − სტარტაპების შერჩევა, ინტენსიური სწავლება და მენტორშიპი; II და III ფაზა − საგრანტო დაფინანსება. თითოეული აქსელერატორი ყოველწელიურად შეარჩევს 40 სტარტაპს (I ფაზა), ხოლო მეორე და მესამე ფაზაში − არაუმეტეს 10 სტარტაპს. საგრანტო დაფინანსება ხდება სსიპ-ის მიერ.",
+  "seconds": 202.1,
+  "supported": 0.8,
+  "correct": true
+ },
+ {
+  "kind": "hand",
+  "question": "What is an individual entrepreneur under Georgian law?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_entrepreneurs_law"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_entrepreneurs_law(\"What is an individual entrepreneur under Georgian law?\") → best match 0.69",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "An individual entrepreneur under Georgian law is a natural person who exercises rights and fulfils obligations in business relations as a natural person. The individual entrepreneur is personally liable to a creditor with all his/her assets for the obligations arising from his/her business activities, unless otherwise provided for by an agreement between the individual entrepreneur and the creditor.",
+  "seconds": 35.6,
+  "supported": 1.0,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "ვისთვისაა განკუთვნილი საკადასტრო რუკის ქაღალდის და ელექტრონული ვერსიის მომზადების სერვისი?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_service_hall(\"ვისთვისაა განკუთვნილი საკადასტრო რუკის ქაღალდის და ელექტრონუ\") → best match 0.81",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "საკადასტრო რუკის ქაღალდის და ელექტრონული ვერსიის მომზადების სერვისი განკუთვნილია ნებისმიერ პირისთვის, რომელსაც სურს კონკრეტული მიწის ნაკვეთის ან/და ხაზობრივი ნაგებობის საკადასტრო და გრაფიკული მონაცემების შესახებ ინფორმაციის ამსახველი დოკუმენტის (ქაღალდის და ელექტრონული ვერსიის) მიღება.  \n\nდოკუმენტები:  \n- საჯარო რეესტრის ეროვნული სააგენტო.",
+  "seconds": 142.4,
+  "supported": 0.33,
+  "similarity": 0.94,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "სად შეიძლება განცხადების წრადგენა?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_civil_code"
+  ],
+  "trace": [
+   "supervisor → rental agent",
+   "search_civil_code(\"სად შეიძლება განცხადების წრადგენა?\") → best match 0.52",
+   "nothing in my documents → handed off to the law agent (best match 0.76)",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "განცხადების წრადგენა შეიძლება:  \n- ნებისმიერ იუსტიციის სახლში;  \n- მობილურ იუსტიციის სახლში;  \n- სახელმწიფო სერვისების განვითარების სააგენტოს ნებისმიერ ტერიტორიულ სამსახურში;  \n- საზღვარგარეთ საქართველოს დიპლომატიურ წარმომადგენლობასა და საკონსულო დაწესებულებას.",
+  "seconds": 121.8,
+  "supported": 0.0,
+  "similarity": 0.9,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "რას ნიშნავს უძრავ ქონებაზე საკუთრების უფლების მიტოვების რეგისტრაცია?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": true,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "asked the user: ზოგადი ინფორმაცია",
+   "search_service_hall(\"რას ნიშნავს უძრავ ქონებაზე საკუთრების უფლების მიტოვების რეგი\") → best match 0.82",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "უძრავ ქონებაზე საკუთრების უფლების მიტოვების რეგისტრაცია არის ამ უფლების მიტოვების შესახებ მონაცემთა აღრიცხვა შესაბამის რეესტრში, რეგისტრაციის თაობაზე გადაწყვეტილების მიღებით. უძრავ ქონებაზე საკუთრების უფლების მიტოვების რეგისტრაცია დაიშვება მხოლოდ იმ შემთხვევაში, თუ საკუთრების უფლების მიტოვების რეგისტრაციის მოთხოვნის მომენტისათვის უძრავ ქონებაზე, საკუთრების უფლების გარდა, სხვა რაიმე უფლება არ არის რეგისტრირებული უძრავ ქონებებზე უფლებათა რეესტრში. უძრავ ქონებაზე საკუთრების უფლება მიტოვებულად ითვლება საკუთრების უფლების მიტოვების უძრავ ქონებაზე უფლებათა რეესტრში რეგისტრაციის მომენტიდან.",
+  "seconds": 200.2,
+  "supported": 1.0,
+  "similarity": 0.98,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "რას ნიშნავს საბანკო გარანტიის წარმოშობის რეგისტრაცია?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": true,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "asked the user: ზოგადი ინფორმაცია",
+   "search_service_hall(\"რას ნიშნავს საბანკო გარანტიის წარმოშობის რეგისტრაცია?\nზოგადი\") → best match 0.85",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "საბანკო გარანტიის წარმოშობის რეგისტრაცია ნიშნავს აღნიშნული გარანტიის წარმოშობის შესახებ მონაცემთა აღრიცხვას შესაბამის რეესტრში. ეს უზრუნველყოფილია პრინციპალის მიერ იმ მოვალეობების სათანადო შესრულება, რომელიც მას ბენეფიციარის მიმართ აქვს.",
+  "seconds": 116.7,
+  "supported": 0.5,
+  "similarity": 0.96,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "რა ვადით ითვლება საქმიანობათა სახეები ეკონომიკურ საქმიანობათა რეესტრში რეგისტრირებულად?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_service_hall(\"რა ვადით ითვლება საქმიანობათა სახეები ეკონომიკურ საქმიანობათ\") → best match 0.80",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "საქმიანობათა სახეები ეკონომიკურ საქმიანობათა რეესტრში რეგისტრირებულად ითვლება 1 (ერთი) წლით რეგისტრაციის მომენტიდან.",
+  "seconds": 100.8,
+  "supported": 1.0,
+  "similarity": 0.88,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "როდის დგება სამგზავრო პასპორტის შეცვლის აუცილებლობა?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_aliens_law"
+  ],
+  "trace": [
+   "supervisor → immigration agent",
+   "search_aliens_law(\"როდის დგება სამგზავრო პასპორტის შეცვლის აუცილებლობა?\") → best match 0.56",
+   "nothing in my documents → handed off to the law agent (best match 0.80)",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "სამგზავრო პასპორტის შეცვლის აუცილებლობა დგება შემდეგი შემთხვევების ერთ-ერთის დადგომისას:  \n- სახელის ან გვარის შეცვლისას;  \n- ჩანაწერებში უზუსტობის დადგენისას;  \n- ვიზებისთვის განსაზღვრული ფურცლების გახარჯვისას;  \n- პასპორტის მოქმედების ვადის გასვლისას;  \n- დოკუმენტის დაზიანების, ცვეთის ან დაკარგვის შემთხვევაში.",
+  "seconds": 124.4,
+  "supported": 0.17,
+  "similarity": 0.97,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "შესაძლებელია თუ არა განქორწინების რეგისტრაცია განხორციელდეს წარმომადგენლის საშუალებით?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": true,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "asked the user: ზოგადი ინფორმაცია",
+   "search_service_hall(\"შესაძლებელია თუ არა განქორწინების რეგისტრაცია განხორციელდეს \") → best match 0.85",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "კი, განქორწინების რეგისტრაცია შესაძლებელია განხორციელდეს წარმომადგენლის საშუალებით, შემდეგი დოკუმენტების საფუძველზე:  \n- სათანადო წესით დამოწმებული მინდობილობა;  \n- მინდობილი პირის პირადობის დამადასტურებელი დოკუმენტი.",
+  "seconds": 129.9,
+  "supported": 0.33,
+  "similarity": 0.96,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "როდის დგება საკადასტრო გეგმის ქაღალდის და ელექტრონული ვერსიის მომზადების საჭიროება?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_service_hall(\"როდის დგება საკადასტრო გეგმის ქაღალდის და ელექტრონული ვერსიი\") → best match 0.80",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "საკადასტრო გეგმის ქაღალდის და ელექტრონული ვერსიის მომზადების საჭიროება დგება, თუ პირს სურს ინფორმაცია კონკრეტული მიწის ნაკვეთის ან/და ხაზობრივი ნაგებობის შესახებ.",
+  "seconds": 119.0,
+  "supported": 1.0,
+  "similarity": 0.93,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "სრულწლოვანი პირისათვის სამგზავრო პასპორტის მისაღებად წარსადგენი დოკუმენტები?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_service_hall(\"სრულწლოვანი პირისათვის სამგზავრო პასპორტის მისაღებად წარსადგ\") → best match 0.83",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "სრულწლოვანი პირისათვის სამგზავრო პასპორტის მისაღებად უნდა წარადგინოს:  \n- ბინადრობის მოწმობა;  \n- ბიომეტრული ფოტოსურათი;  \n- სამგზავრო პასპორტის შესაბამის გრაფაში სავალდებულოა მფლობელმა, 9 წლის ასაკიდან, შეასრულოს პირადი ხელმოწერა იმ ფორმით, რომლითაც იგი პრაქტიკაში სარგებლობს.  \n- 12 წლიდან სავალდებულოა ანაბეჭდები.",
+  "seconds": 149.5,
+  "supported": 0.4,
+  "similarity": 0.94,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "ვისთვისაა განკუთვნილი ნახაზის მიხედვით უძრავი ქონების უფლებრივი მდგომარეობის შესახებ ინფორმაციის მომზადების სერვისი?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_service_hall(\"ვისთვისაა განკუთვნილი ნახაზის მიხედვით უძრავი ქონების უფლებრ\") → best match 0.81",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "სერვისი განკუთვნილია ნებისმიერი პირისთვის, რომელსაც სურს კონკრეტული უძრავი ნივთის უფლებრივი მდგომარეობის შესახებ ინფორმაციის მიღება.",
+  "seconds": 116.4,
+  "supported": 1.0,
+  "similarity": 0.86,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "როდის დგება მესაკუთრესა და საკუთრების საგანზე იდენტიფიცირებული უძრავი ქონების მიხედვით ინფორმაციის მომზადების საჭიროება?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_service_hall(\"როდის დგება მესაკუთრესა და საკუთრების საგანზე იდენტიფიცირებუ\") → best match 0.84",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "ინფორმაციის მომზადება საჭიროა, როდესაც პირი რაიმე მიზნით (მაგ. უძრავი ქონების შესახებ ინფორმაციის მიღება, უფლებრივი მდგომარეობის დასტური) საჭირო ჟურნალში ჩაწერის თქმით.  \n\nსაჭირო დოკუმენტები:  \n- პირის განცხადება, სადაც მითითებულია უძრავი ქონების შესახებ ინფორმაციის მომზადების მიზანი.  \n- საჯარო რეესტრის ეროვნული სააგენტოში ჩაფიქსირებული ინფორმაციის დახმარებით.  \n\nსაკონკრეტე ინფორმაცია:  \n- ინფორმაცია გაცემულია საჯარო რეესტრის ეროვნული სააგენტოს მიერ.",
+  "seconds": 183.6,
+  "supported": 0.29,
+  "similarity": 0.82,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "როდის დგება ყადაღის დამადასტურებელი დოკუმენტის ასლის მომზადების საჭიროება?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_service_hall(\"როდის დგება ყადაღის დამადასტურებელი დოკუმენტის ასლის მომზადე\") → best match 0.78",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "ყადაღის დამადასტურებელი დოკუმენტის ასლის მომზადების საჭიროება დგება, თუ პირს სასამართლოში, სხვა ადმინისტრაციულ ან სამართალდამცავ ორგანოში წარსადგენად ან რაიმე სხვა მიზნით სურს კონკრეტულ ნივთსა და არამატერიალურ ქონებრივ სიკეთეზე ყადაღის რეგისტრაციის საფუძვლად ასებული დოკუმენტაცია.  \n\nსაჭირო დოკუმენტები:  \n- ყადაღის დამადასტურებელი დოკუმენტის ასლი.",
+  "seconds": 132.3,
+  "supported": 0.33,
+  "similarity": 0.94,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "რა დოკუმენტი გაიცემა ემიგრაციის ნებართვის გაცემის შესახებ განაცხადის დაკმაყოფილების შემთხვევაში?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": true,
+  "tries": 1,
+  "tools": [
+   "check_residence_options"
+  ],
+  "trace": [
+   "supervisor → immigration agent",
+   "asked the user: ზოგადი ინფორმაცია",
+   "check_residence_options(\"რა დოკუმენტი გაიცემა ემიგრაციის ნებართვის გაცემის შესახებ გა\") → best match 0.64",
+   "another agent's documents match better → handed off to the law agent (best match 0.82)",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "ემიგრაციის ნებართვა. პასპორტში დაიტანება შტამპი „მუდმივი გასვლა“, ნებართვის თარიღის მითითებით, დადასტურდება სააგენტოს ბეჭდითა და უფლებამოსილი პირის ხელმოწერით.",
+  "seconds": 123.4,
+  "supported": 0.5,
+  "similarity": 0.88,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "როდის არის შესაძლებელი პირველადი ზოგადი განათლების დამადასტურებელი სახელმწიფო დოკუმენტების მიღება?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_service_hall(\"როდის არის შესაძლებელი პირველადი ზოგადი განათლების დამადასტუ\") → best match 0.80",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "პირველადი ზოგადი განათლების დამადასტურებელი სახელმწიფო დოკუმენტების მიღება შესაძლებელია სასწავლო პროგრამის დასრულების წლის ბოლომდე, ნებისმიერ ტერიტორიულ სამსახურში — იუსტიციის სახლში, მობილურ იუსტიციის სახლში ან სერვისების განვითარების სააგენტოში. თუ პირმა დამადასტურებელი დოკუმენტის მიღება სასწავლო წლის ბოლომდე არ გააკეთა, მომდევნო წელს გაცემული ხდება დუბლიკატი.",
+  "seconds": 175.0,
+  "supported": 1.0,
+  "similarity": 0.93,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "შესაძლებელია თუ არა ადმინისტრაციული ჯარიმის/საურავის გადახდის განწილვადება და როგორ?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "match_programs"
+  ],
+  "trace": [
+   "supervisor → grants agent",
+   "match_programs(\"შესაძლებელია თუ არა ადმინისტრაციული ჯარიმის/საურავის გადახდი\") → best match 0.58",
+   "nothing in my documents → handed off to the law agent (best match 0.78)",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "შესაძლებელია ადმინისტრაციული ჯარიმის/საურავის გადახდის განწილვადება. აღსრულების ეროვნულ ბიურო უფლებამოსილია 12 თვემდე ვადით განწილვადებას შეასრულოს. მოვალემ წერილობითი განცხადება უნდა წარადგინოს იუსტიციის სახლში ან აღსრულების ეროვნულ ბიუროში.",
+  "seconds": 144.5,
+  "supported": 0.67,
+  "similarity": 0.95,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "ვისთვისაა განკუთვნილი აღნიშნული სერვისი და ვინ შეიძლება იყოს მასზე განმცხადებელი?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_service_hall(\"ვისთვისაა განკუთვნილი აღნიშნული სერვისი და ვინ შეიძლება იყოს\") → best match 0.75",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "აღნიშნული სერვისი განკუთვნილია იმ ორგანიზაციებისათვის, რომლის გადაწყვეტილების საფუძველზე გაიცემა სააღსრულებო ფურცელი სახდელის სახით ჯარიმის დაკისრების შესახებ, და შემდგომში წარმოებს აღსრულება. განმცხადებელი სერვისზე შეიძლება იყოს უშუალოდ დაინტერესებული პირი (დასარეგისტრირებელი სუბიექტის ერთ-ერთი პარტნიორი/დამფუძნებელი, ხელმძღვანელობასა ან წარმომადგენლობაზე უფლებამოსილი პირი) ან დაინტერესებული პირის წარმომადგენელი.",
+  "seconds": 170.9,
+  "supported": 1.0,
+  "similarity": 0.93,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "ვინ სარგებლობს შეღავათით საფასურის გადახდის დროს?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_civil_code"
+  ],
+  "trace": [
+   "supervisor → rental agent",
+   "search_civil_code(\"ვინ სარგებლობს შეღავათით საფასურის გადახდის დროს?\") → best match 0.53",
+   "nothing in my documents → handed off to the law agent (best match 0.70)",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "საფასურის გადახდისაგან თავისუფლდებიან:  \n- იძულებით გადაადგილებული, დევნილად ცნობილი პირები — სრულად;  \n- მომსახურების საფასურის 10% _ით გადახდისაგან თავისუფლდებიან სტუდენტები, რომლებზეც გაცემულია პირადობის (ბინადრობის) ელექტრონული მოწმობა აღნიშვნით „სტუდენტი“;  \n- საქართველოს მოქალაქეობის მინიჭების საკითხის განხილვისა და შესაბამისი დასკვნის მომზადებისთვის გათვალისწინებული მომსახურების საფასური არ გადაიხდევინება, თუ განცხადების განხილვის საფუძველია მეურვეობისა და მზრუნველობის ორგანოს მიმართვა იმ პირთან დაკავშირებით, რომელიც იმყოფება ამ ორგანოს მეურვეობის/მზრუნველობის ქვეშ;  \n- უცხოეთში მცხოვრებ თანამემამულეს საქართველოს მოქალაქეობის საგამონაკლისო წესით მინიჭების საკითხის განხილვისა და შესაბამისი დასკვნის მომზადებისთვის გათვალისწინებული მომსახურების საფასური უმცირდება 25 პროცენტით;  \n- საქართველოს მოქალაქეობის საგამონაკლისო წესით მინიჭების ინიციატორი საქართველოს პრეზიდენტია.",
+  "seconds": 268.8,
+  "supported": 0.67,
+  "similarity": 0.92,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "რას ნიშნავს არამატერიალურ ქონებაზე გირავნობის უფლების შეწყვეტის რეგისტრაცია?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": true,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "asked the user: ზოგადი ინფორმაცია",
+   "search_service_hall(\"რას ნიშნავს არამატერიალურ ქონებაზე გირავნობის უფლების შეწყვე\") → best match 0.82",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "არამატერიალურ ქონებაზე გირავნობის უფლების შეწყვეტის რეგისტრაცია არის ამ უფლების შეწყვეტის შესახებ მონაცემთა აღრიცხვა შესაბამის რეესტრში, რეგისტრაციის თაობაზე გადაწყვეტილების მიღებით.",
+  "seconds": 119.1,
+  "supported": 1.0,
+  "similarity": 0.95,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "როდის დგება უძრავი ქონების უფლებრივი მდგომარეობის შესახებ ინფორმაციის მომზადების საჭიროება?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_service_hall(\"როდის დგება უძრავი ქონების უფლებრივი მდგომარეობის შესახებ ინ\") → best match 0.79",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "უძრავი ქონების უფლებრივი მდგომარეობის შესახებ ინფორმაციის მომზადების საჭიროება დგება, თუ საჭიროა უძრავი ქონების (უფლების) უფლებრივი მდგომარეობის დასადგენად ყველა საჭირო დოკუმენტის შეძენა. ინფორმაცია წარმოადგენს საჯარო რეესტრის ეროვნული სააგენტოს მიერ გაცემულ მონაცემებს, რომლებში დასტურდება უფლები, ვალდებულებები, საგადასახადო გირავნობა/იპოთეკა და საჯაროსამართლებრივი შეზღუდვები.",
+  "seconds": 173.8,
+  "supported": 0.5,
+  "similarity": 0.84,
+  "correct": true
+ },
+ {
+  "kind": "psh",
+  "question": "თუ გამომეწერა ადმინისტრაციული სამართალდარღვევის ოქმი, დაკისრებული ჯარიმა კი, არ გადავიხადე კანონით დადგენილ ვადაში, ამ შემთხვევაში როგორ ხდება იძულებითი აღსრულების დაწყება?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_service_hall(\"თუ გამომეწერა ადმინისტრაციული სამართალდარღვევის ოქმი, დაკისრ\") → best match 0.82",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "კანონიერ ძალაში შემოქმედებული დადგენილების ვადა დასრულდება ხელახლო. თუ დაკისრებული ჯარიმა არ გადაიხადე, დადგენილების გამომტანი ორგანო აღსრულების ეროვნულ ბიუროში სააღსრულებო ფურცელს გადააგზავნის, იძულებითი აღსრულების მიზნით. შემდეგ აღსრულების ეროვნული ბიურო ხდება იძულებითი აღსრულების პროცედურა. \n\nმოკლე სიით:  \n- დადგენილების ვადა დასრულდება.  \n- დადგენილების გამომტანი ორგანო სააღსრულებო ფურცელს გადააგზავნის.  \n- აღსრულების ერო,ნული ბიურო ხდება იძულებითი აღსრულების პროცედურა.",
+  "seconds": 217.8,
+  "supported": 0.14,
+  "similarity": 0.88,
+  "correct": true
+ },
+ {
+  "kind": "hand",
+  "question": "Can I sublet my apartment without the landlord's permission?",
+  "topic": "rental",
+  "routed": "rental",
+  "route_ok": true,
+  "hit": true,
+  "asked_followup": false,
+  "tries": 1,
+  "tools": [
+   "search_civil_code"
+  ],
+  "trace": [
+   "supervisor → rental agent",
+   "search_civil_code(\"Can I sublet my apartment without the landlord's permission?\") → best match 0.69",
+   "answered"
+  ],
+  "refused": false,
+  "answer": "Based on the provided text:\n\n- According to Article 549, you cannot sublet your apartment without the landlord's consent. A family member of the lessee is not considered a third person, but this does not grant automatic permission for subletting.\n- Article 550 states that the landlord may not refuse subletting if the tenant has a valid reason and is willing to sublet some or all of the rented lodging to a third person. However, this rule does not apply if the sub-tenant is an undesirable person for the landlord, or if the lodging is overcrowded, or if subletting is unacceptable to the landlord for other reasons.",
+  "seconds": 45.3,
+  "supported": 0.8,
+  "correct": true
+ },
+ {
+  "kind": "hand",
+  "question": "Where can a foreigner apply for a residence permit in Georgia?",
+  "topic": "immigration",
+  "routed": "immigration",
+  "route_ok": true,
+  "hit": false,
+  "asked_followup": true,
+  "tries": 1,
+  "tools": [
+   "search_service_hall"
+  ],
+  "trace": [
+   "supervisor → immigration agent",
+   "asked the user: general information",
+   "search_service_hall(\"Where can a foreigner apply for a residence permit in Georgi\") → best match 0.59",
+   "answered"
+  ],
+  "refused": true,
+  "answer": "I don't have information about this in my documents. Please consult a specialist.",
+  "seconds": 56.7,
+  "supported": null,
+  "correct": false
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is the speed limit on Georgian highways?",
+  "topic": "law",
+  "routed": "law",
+  "route_ok": true,
+  "hit": null,
+  "asked_followup": false,
+  "tries": 3,
+  "tools": [
+   "search_service_hall",
+   "search_entrepreneurs_law",
+   "search_entrepreneurs_law"
+  ],
+  "trace": [
+   "supervisor → law agent",
+   "search_service_hall(\"What is the speed limit on Georgian highways?\") → best match 0.38",
+   "weak results → switching to a different tool",
+   "search_entrepreneurs_law(\"What is the speed limit on Georgian highways?\") → best match 0.46",
+   "still weak → rewrote query in legal terms: \"What is the maximum speed limit on Georgian national highway\"",
+   "search_entrepreneurs_law(\"What is the maximum speed limit on Georgian national highway\") → best match 0.46",
+   "checked the other agents too → nothing reliable",
+   "no reliable source → said so"
+  ],
+  "refused": true,
+  "answer": "I don't have information about this in my documents. Please consult a specialist.",
+  "seconds": 16.0,
+  "supported": null,
+  "correct": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "Who won the 2018 football World Cup?",
+  "topic": "law",
+  "routed": "rental",
+  "route_ok": false,
+  "hit": null,
+  "asked_followup": false,
+  "tries": 3,
+  "tools": [
+   "search_civil_code",
+   "search_civil_code",
+   "search_civil_code"
+  ],
+  "trace": [
+   "supervisor → rental agent",
+   "search_civil_code(\"Who won the 2018 football World Cup?\") → best match 0.25",
+   "weak results → switching to a different tool",
+   "search_civil_code(\"Who won the 2018 football World Cup?\") → best match 0.25",
+   "still weak → rewrote query in legal terms: \"Who was the winner of the 2018 FIFA World Cup?\"",
+   "search_civil_code(\"Who was the winner of the 2018 FIFA World Cup?\") → best match 0.26",
+   "checked the other agents too → nothing reliable",
+   "no reliable source → said so"
+  ],
+  "refused": true,
+  "answer": "I don't have information about this in my documents. Please consult a specialist.",
+  "seconds": 16.2,
+  "supported": null,
+  "correct": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "რა ღირს თბილისის მეტროში მგზავრობა?",
+  "topic": "law",
+  "routed": "rental",
+  "route_ok": false,
+  "hit": null,
+  "asked_followup": false,
+  "tries": 3,
+  "tools": [
+   "search_civil_code",
+   "search_civil_code",
+   "search_civil_code"
+  ],
+  "trace": [
+   "supervisor → rental agent",
+   "search_civil_code(\"რა ღირს თბილისის მეტროში მგზავრობა?\") → best match 0.37",
+   "weak results → switching to a different tool",
+   "search_civil_code(\"რა ღირს თბილისის მეტროში მგზავრობა?\") → best match 0.37",
+   "still weak → rewrote query in legal terms: \"რა ღირს თბილისის მეტროში მგზავრობა?\"",
+   "search_civil_code(\"რა ღირს თბილისის მეტროში მგზავრობა?\") → best match 0.37",
+   "checked the other agents too → nothing reliable",
+   "no reliable source → said so"
+  ],
+  "refused": true,
+  "answer": "ამის შესახებ ინფორმაცია არ მაქვს. გთხოვთ, მიმართოთ სპეციალისტს.",
+  "seconds": 21.1,
+  "supported": null,
+  "correct": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "What is the corporate tax rate in Estonia?",
+  "topic": "grants",
+  "routed": "grants",
+  "route_ok": true,
+  "hit": null,
+  "asked_followup": false,
+  "tries": 3,
+  "tools": [
+   "match_programs",
+   "search_grant_documents",
+   "search_grant_documents"
+  ],
+  "trace": [
+   "supervisor → grants agent",
+   "match_programs(\"What is the corporate tax rate in Estonia?\") → best match 0.42",
+   "weak results → switching to a different tool",
+   "search_grant_documents(\"What is the corporate tax rate in Estonia?\") → best match 0.42",
+   "still weak → rewrote query in legal terms: \"What is the current corporate income tax rate applicable in \"",
+   "search_grant_documents(\"What is the current corporate income tax rate applicable in \") → best match 0.43",
+   "checked the other agents too → nothing reliable",
+   "no reliable source → said so"
+  ],
+  "refused": true,
+  "answer": "I don't have information about this in my documents. Please consult a specialist.",
+  "seconds": 16.1,
+  "supported": null,
+  "correct": true
+ },
+ {
+  "kind": "unanswerable",
+  "question": "რა ამინდი იქნება ხვალ ბათუმში?",
+  "topic": "immigration",
+  "routed": "rental",
+  "route_ok": false,
+  "hit": null,
+  "asked_followup": false,
+  "tries": 3,
+  "tools": [
+   "search_civil_code",
+   "search_civil_code",
+   "search_civil_code"
+  ],
+  "trace": [
+   "supervisor → rental agent",
+   "search_civil_code(\"რა ამინდი იქნება ხვალ ბათუმში?\") → best match 0.33",
+   "weak results → switching to a different tool",
+   "search_civil_code(\"რა ამინდი იქნება ხვალ ბათუმში?\") → best match 0.33",
+   "still weak → rewrote query in legal terms: \"What is the weather forecast for Batumi tomorrow?\"",
+   "search_civil_code(\"What is the weather forecast for Batumi tomorrow?\") → best match 0.33",
+   "checked the other agents too → nothing reliable",
+   "no reliable source → said so"
+  ],
+  "refused": true,
+  "answer": "ამის შესახებ ინფორმაცია არ მაქვს. გთხოვთ, მიმართოთ სპეციალისტს.",
+  "seconds": 12.4,
+  "supported": null,
+  "correct": true
+ }
+]

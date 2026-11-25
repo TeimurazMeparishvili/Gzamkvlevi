@@ -1,0 +1,11 @@
+.venv
+.git
+.claude
+**/__pycache__
+data/eval
+data/memory.sqlite*
+data/*.log
+web/static/shots
+web/static/.taste-skill
+web/static/share.jpg.bak
+tests
