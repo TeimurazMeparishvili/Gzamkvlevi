@@ -7,13 +7,13 @@ from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.types import Send, interrupt
-from agent.core import LLM, answer, lang, route, search
+from agent.core import LLM, answer, copy_llm, invoke_or_none, lang, route, search
 from agent.lease import scan
 
 SPECIALISTS = ["law", "grants", "immigration", "rental"]
 GOOD = 0.58        # best search score that counts as "found it" (correct answers came from 0.59-0.62+ in tests)
 MAX_TRIES = 3      # 1 search + up to 2 self-corrections: retry 1 = Georgian legal wording, retry 2 = a different tool
-PICKER = LLM.model_copy(update={"num_predict": 60})   # tool choice / query rewrite: short outputs only
+PICKER = copy_llm(LLM, {"num_predict": 60})   # tool choice / query rewrite: short outputs only
 
 
 class State(TypedDict):
@@ -167,7 +167,8 @@ def act(state: State):
         has_contract = topic == "rental" and bool(state.get("contract"))
         prompt = (f"You are the {topic} specialist. Choose ONE tool and give it a short search query.\n"
                   f"User question: {state['question']}" + ("\nA lease contract is uploaded." if has_contract else ""))
-        calls = PICKER.bind_tools(SCHEMAS[topic]).invoke(prompt).tool_calls
+        reply = invoke_or_none(PICKER.bind_tools(SCHEMAS[topic]), prompt)
+        calls = reply.tool_calls if reply else []
         call = next((c for c in calls if c["name"] in tools), None)
         name = call["name"] if call else next(iter(tools))  # small local models sometimes skip tools: use the default
         # The LLM only picks the tool; we search with the user's own words. In evaluation the 8B model sometimes copied
@@ -233,9 +234,10 @@ def rewrite(state: State):
     Retry 2: rewrite the query in formal English legal terms (the 8B model writes poor Georgian; bge-m3 matches across languages)."""
     if state["tries"] == 1:
         return {"query": state["question"], "trace": state["trace"] + ["weak results → switching to a different tool"]}
-    new = PICKER.invoke(
+    reply = invoke_or_none(PICKER,
         "Rewrite this question as a short search query in formal legal terms, the way a law or a government service page "
-        f"would phrase it. Reply with the query only.\nQuestion: {state['question']}").content.strip().strip('"')
+        f"would phrase it. Reply with the query only.\nQuestion: {state['question']}")
+    new = reply.content.strip().strip('"') if reply else ""
     return {"query": new or state["question"], "trace": state["trace"] + [f"still weak → rewrote query in legal terms: \"{new[:60]}\""]}
 
 

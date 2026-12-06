@@ -34,7 +34,7 @@ Gzamkvlevi is built around three promises:
 
 1. **Grounded** — answers come only from retrieved law text; every answer cites the article; every sentence is checked
    against it; when the documents don't cover a question it says *"I don't have information"* instead of guessing.
-2. **Private** — runs 100% locally (Ollama). Your lease never leaves your computer.
+2. **Private by default** — runs locally with Ollama. Azure OpenAI is an optional chat provider; when enabled, prompts and retrieved passages are sent to the configured Azure deployment. Embeddings remain local.
 3. **For a low-resource language** — Georgian is poorly served by AI tools; this project measures and works around
    what a small local model can and can't do in Georgian (see §8).
 
@@ -51,7 +51,8 @@ flowchart LR
     N --> R
     L --> R
     R <--> C[(Chroma index<br/>3,045 passages)]
-    R <--> O[Ollama<br/>qwen3:8b + bge-m3]
+    R <--> O[Ollama<br/>bge-m3 embeddings + default qwen3:8b chat]
+    R -. optional chat .-> A[Azure OpenAI v1<br/>GPT-5 mini deployment]
     F[fetch_docs / update_docs<br/>weekly] --> C
     S[matsne.gov.ge<br/>psh.gov.ge, GITA] --> F
 ```
@@ -110,12 +111,12 @@ Four specialists share one loop but have **their own tools** (the LLM chooses; t
 
 | Need | Choice | Why this and not something else |
 |---|---|---|
-| LLM | **qwen3:8b** via Ollama | Tested against gemma3:4b on Georgian (`scripts/compare_models.py`): gemma was 2× faster but **invented an answer** when the text had none; qwen3 refused correctly and wrote better Georgian. Thinking mode off (`reasoning=False`) for speed. |
+| Chat LLM | **qwen3:8b** via Ollama by default; optional Azure OpenAI / Azure AI Foundry GPT-5 mini | Ollama remains the default. Azure uses the deployment name on the OpenAI-compatible v1 Chat Completions endpoint, which supports the function-tool schemas used by the agent. |
 | Embeddings | **bge-m3** | Multilingual: matches a Georgian or English question to Georgian or English law text. Also powers routing (<0.1 s) and sentence verification — no extra model. |
 | Model runtime | **Ollama** | Local, CPU-friendly, one HTTP API for both models; settings for one-request-at-a-time, flash attention and a q8 cache keep both models in ~7 GB. |
 | Vector DB | **Chroma** | Embedded (no server), persistent on disk, metadata filters (topic, source) that the tools use. |
 | Agents | **LangGraph** | Explicit graph with conditional edges, `interrupt()` for human-in-the-loop, `Send` for parallel map-reduce, SQLite checkpointer for memory — the patterns from the course. |
-| LLM glue | **LangChain** (`langchain-ollama`, `langchain-chroma`, text splitters) | Tool binding, streaming callbacks, Chroma integration. |
+| LLM glue | **LangChain** (`langchain-ollama`, `langchain-openai`, `langchain-chroma`, text splitters) | Tool binding, streaming callbacks, Chroma integration. |
 | Web | **FastAPI + Server-Sent Events**, plain HTML/CSS/JS | Streams steps and tokens with no frontend build step. Design made with the taste-skill kit (dealt palette, gate-checked at 5 screen sizes). |
 | Scraping | requests + BeautifulSoup, pypdf | Laws from matsne's HTML; lease uploads as PDF. |
 | Tests | pytest | Offline unit tests + integration tests that skip when Ollama is down. |
@@ -150,7 +151,7 @@ app/
 
 ## 6. Run it
 
-**Requirements:** 16 GB RAM, ~10 GB disk, [Ollama](https://ollama.com), Python 3.12+. No GPU needed.
+**Requirements:** 16 GB RAM, ~10 GB disk, [Ollama](https://ollama.com) for bge-m3 embeddings, Python 3.12+. No GPU needed.
 
 **Windows, one command** (creates the venv, pulls the models, downloads the laws, builds the index on first run):
 ```powershell
@@ -165,6 +166,18 @@ ollama pull qwen3:8b && ollama pull bge-m3
 .venv\Scripts\python -m scripts.build_index     # ~25 min on a CPU
 .venv\Scripts\python -m uvicorn web.main:app --port 8000   # open http://localhost:8000
 ```
+
+**Optional Azure OpenAI / Azure AI Foundry chat**
+
+Copy `.env.example` to `.env`, then set the provider and your exact deployment name. Keep the key local; `.env` is ignored by git:
+```dotenv
+LLM_PROVIDER=azure_openai
+AZURE_OPENAI_ENDPOINT=https://<resource-name>.services.ai.azure.com
+AZURE_OPENAI_API_KEY=<your-api-key>
+AZURE_OPENAI_DEPLOYMENT=<exact-GPT-5-mini-deployment-name>
+LLM_TIMEOUT_S=60
+```
+The endpoint may also use `https://<resource-name>.openai.azure.com`; both are normalized to `/openai/v1/` without an API-version parameter. Azure requests use the `api-key` header and deployment name as `model`. Chat uses the v1 Chat Completions API because the agent binds function-tool JSON schemas; no separate JSON response schema is sent. The Azure model receives all retrieved passages without the local character-budget truncation, and no explicit token caps are sent; its own context window still applies. Each Azure inference request times out after at most 60 seconds and uses the existing fallback. Ollama must still run locally for bge-m3 embeddings. After changing `.env`, stop and restart the app (for example, run `start.ps1` again) so the provider configuration is reloaded.
 
 **Docker**
 ```bash

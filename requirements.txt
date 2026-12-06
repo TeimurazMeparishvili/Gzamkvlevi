@@ -1,6 +1,7 @@
 # Python 3.12+ (developed on 3.14). Install: python -m venv .venv && .venv\Scripts\pip install -r requirements.txt
 langchain-core==1.8.4
 langchain-ollama==1.2.0
+langchain-openai==1.1.0
 langchain-chroma==1.2.0
 langchain-text-splitters==1.2.0
 langgraph==1.2.24
@@ -12,6 +13,8 @@ python-multipart==0.0.34
 pydantic==2.14.4
 numpy==2.5.5
 requests==2.34.2
+httpx==0.28.1
+python-dotenv==1.2.1
 beautifulsoup4==4.15.0
 pypdf==7.1.1
 # tests

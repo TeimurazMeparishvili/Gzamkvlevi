@@ -1,16 +1,69 @@
 """Shared model settings plus the fixes for speed, RAM and made-up answers. Every agent imports from here."""
-import os, pathlib, re
+import json, os, pathlib, re
+import httpx
 import numpy as np
 from langchain_ollama import ChatOllama, OllamaEmbeddings
+from langchain_openai import ChatOpenAI
+from openai import OpenAIError
+from dotenv import load_dotenv
 
 # Speed + RAM: one small context, short answers (writing Georgian runs ~4.5 tokens/s), no "thinking", model stays loaded between questions.
+APP_DIR = pathlib.Path(__file__).resolve().parent.parent
+load_dotenv(APP_DIR / ".env")
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "ollama").lower()
 OLLAMA = os.environ.get("OLLAMA_HOST", "http://localhost:11434")  # Docker sets http://ollama:11434
 OLLAMA = OLLAMA if "://" in OLLAMA else "http://" + OLLAMA.replace("0.0.0.0", "localhost")  # Ollama itself allows "0.0.0.0:11434"
-LLM = ChatOllama(model="qwen3:8b", base_url=OLLAMA, num_ctx=4096, num_predict=160, temperature=0.1, reasoning=False, keep_alive=1800)
-SHORT = LLM.model_copy(update={"num_predict": 5})  # one-word replies (routing, warmup)
+
+
+def azure_openai_base_url(endpoint):
+    endpoint = endpoint.rstrip("/")
+    return endpoint + "/" if endpoint.endswith("/openai/v1") else endpoint + "/openai/v1/"
+
+
+def create_llm(http_client=None):
+    provider = os.environ.get("LLM_PROVIDER", "ollama").lower()
+    if provider == "azure_openai":
+        endpoint = os.environ.get("AZURE_OPENAI_ENDPOINT", "").strip()
+        api_key = os.environ.get("AZURE_OPENAI_API_KEY", "")
+        deployment = os.environ.get("AZURE_OPENAI_DEPLOYMENT", "").strip()
+        if not endpoint or not api_key or not deployment:
+            raise ValueError("Azure OpenAI requires AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_API_KEY, and AZURE_OPENAI_DEPLOYMENT.")
+        timeout = min(float(os.environ.get("LLM_TIMEOUT_S", "60")), 60)
+        http_client = http_client or httpx.Client(headers={"api-key": api_key}, timeout=timeout)
+        return ChatOpenAI(
+            model=deployment, base_url=azure_openai_base_url(endpoint), api_key=api_key,
+            http_client=http_client, timeout=timeout, reasoning_effort="minimal",
+        )
+    if provider != "ollama":
+        raise ValueError(f"Unsupported LLM_PROVIDER: {provider}")
+    return ChatOllama(model="qwen3:8b", base_url=OLLAMA, num_ctx=4096, num_predict=160, temperature=0.1,
+                      reasoning=False, keep_alive=1800)
+
+
+def copy_llm(model, update):
+    update = dict(update)
+    if isinstance(model, ChatOpenAI):
+        update.pop("num_predict", None)
+        update.pop("repeat_penalty", None)
+    return model.model_copy(update=update)
+
+
+def invoke_or_none(model, *args, **kwargs):
+    try:
+        return model.invoke(*args, **kwargs)
+    except (OpenAIError, json.JSONDecodeError):
+        return None
+    except AttributeError:
+        if LLM_PROVIDER == "azure_openai":
+            return None
+        raise
+
+
+LLM = create_llm()
+SHORT = copy_llm(LLM, {"num_predict": 5})  # one-word replies (routing, warmup)
 # Answers may be as complete as the law text allows. 900 tokens is only a safety stop (~3 min of Georgian), and
 # repeat_penalty stops the small model from looping; the prompt + context (~1,300 tokens) + 900 still fit num_ctx 4096.
-FULL = LLM.model_copy(update={"num_predict": 900, "repeat_penalty": 1.15})
+FULL = copy_llm(LLM, {"num_predict": 900, "repeat_penalty": 1.15})
 ANSWER_LLM = {"en": FULL, "ka": FULL}
 EMB = OllamaEmbeddings(model="bge-m3", base_url=OLLAMA, keep_alive=1800)
 
@@ -33,6 +86,8 @@ _topic_vecs = None
 
 NO_INFO = {"ka": "ამის შესახებ ინფორმაცია არ მაქვს. გთხოვთ, მიმართოთ სპეციალისტს.",
            "en": "I don't have information about this in my documents. Please consult a specialist."}
+INCOMPLETE = {"ka": "პასუხის გენერირება დასრულებამდე შეწყდა. გთხოვთ, სცადოთ ხელახლა.",
+              "en": "The answer was cut off before completion. Please try again."}
 SYSTEM = {"ka": "შენ ხარ ასისტენტი. უპასუხე მხოლოდ ქართულად და მხოლოდ მოცემული ტექსტის საფუძველზე, სრულად, მაგრამ ზედმეტი სიტყვების გარეშე. "
                 "თუ ტექსტში არის ნაბიჯები, საჭირო დოკუმენტები, სად უნდა მიმართო, საფასური ან ვადები — ჩამოთვალე ისინი მოკლე სიის სახით. "
                 "არ გაიმეორო ერთი და იგივე. "
@@ -64,7 +119,10 @@ def route(question, allow_llm=True):
     names = list(TOPICS)
     if not allow_llm or sims[order[0]] - sims[order[1]] >= ROUTE_MARGIN:
         return names[order[0]]
-    reply = SHORT.invoke(f"Topics: {', '.join(names)}. Which ONE topic fits this question? Reply with the topic word only.\n{question}").content.lower()
+    reply = invoke_or_none(SHORT, f"Topics: {', '.join(names)}. Which ONE topic fits this question? Reply with the topic word only.\n{question}")
+    if reply is None:
+        return names[order[0]]
+    reply = reply.content.lower()
     return next((n for n in names if n in reply), names[order[0]])
 
 
@@ -130,7 +188,7 @@ def compress(question, hits, budget):
         for s in _sentences(t):  # title lines are already in `seen`, so they're skipped here
             if norm(s) not in seen:
                 seen.add(norm(s)); parts.append((i, s))
-    if sum(len(s) for _, s in parts) <= budget:
+    if budget is None or sum(len(s) for _, s in parts) <= budget:
         keep = set(range(len(parts)))
     else:
         vecs = _unit(EMB.embed_documents([question] + [s for _, s in parts]))
@@ -158,13 +216,22 @@ def answer(question, hits, lg=None):
         hits = same_language_hits(hits, lg)[:TOP_K]
     if not hits:  # nothing relevant: answer instantly, no chance to invent facts
         return {"text": NO_INFO[lg], "sources": [], "verified": []}
-    context = compress(question, hits, BUDGET[lg])
+    budget = None if isinstance(ANSWER_LLM[lg], ChatOpenAI) else BUDGET[lg]
+    context = compress(question, hits, budget)
     if not context:  # never let the model answer from an empty context: that's where invented facts come from
         return {"text": NO_INFO[lg], "sources": [], "verified": []}
-    msg = ANSWER_LLM[lg].with_config(tags=["answer"]).invoke([("system", SYSTEM[lg]), ("user", f"Text:\n{context}\n\nQuestion: {question}")])
+    msg = invoke_or_none(ANSWER_LLM[lg].with_config(tags=["answer"]),
+                         [("system", SYSTEM[lg]), ("user", f"Text:\n{context}\n\nQuestion: {question}")])
+    if msg is None:
+        return {"text": NO_INFO[lg], "sources": [], "verified": []}
     text = msg.content.strip()
-    if msg.response_metadata.get("done_reason") == "length":  # hit the token cap: drop the half-written last sentence,
+    finish_reason = msg.response_metadata.get("done_reason", msg.response_metadata.get("finish_reason"))
+    if finish_reason == "length":  # hit the token cap: drop the half-written last sentence,
+        if not text:
+            return {"text": INCOMPLETE[lg], "sources": [], "verified": []}
         text = re.sub(r"[^.!?\n]*$", "", text).strip() or re.sub(r"\s+\S*$", "", text) + "…"  # or the half word if it's the only one
+    if not text:
+        return {"text": INCOMPLETE[lg], "sources": [], "verified": []}
     if text != NO_INFO[lg]:  # the model often tacks the refusal sentence onto a real answer: drop it there
         text = text.replace(NO_INFO[lg], "").strip() or NO_INFO[lg]
     sources = [{"n": i + 1, "title": m["title"], "url": m["source"], "quote": t, "score": round(s, 2)} for i, (t, m, s) in enumerate(hits)]
@@ -199,4 +266,4 @@ def verify(text, sources):
 def warmup():
     """Load both models into RAM at server start so the first real question isn't slow."""
     EMB.embed_query("warmup")
-    SHORT.invoke("hi")
+    invoke_or_none(SHORT, "hi")
